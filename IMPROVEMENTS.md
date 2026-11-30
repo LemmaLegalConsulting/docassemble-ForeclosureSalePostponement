@@ -1,6 +1,6 @@
 # Foreclosure Sale Postponement: prioritized review
 
-Updated 2026-11-25 after merging PRs #5, #3, and #6. `[x]` means the stated work has been implemented or verified; `[ ]` means its stated acceptance is still pending. Technical implementation, legal approval, office acceptance, and usability are tracked separately.
+Updated 2026-11-30 after merging the counsel review set in PR #8. `[x]` means the specific step is complete; `[ ]` means evidence or work is still required. Preparation, review, implementation, and verification are tracked separately. Preparing a request or passing software tests does not establish legal approval, office acceptance, or release readiness.
 
 See [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence, [TEST_SCENARIOS.md](TEST_SCENARIOS.md) for coverage, and [FORM_SOURCES.md](FORM_SOURCES.md) for substantive questions. Automated passes do not establish legal acceptance or LHI parity.
 
@@ -8,37 +8,85 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence, [TEST_SCENARIOS.m
 
 - [x] Replace the obsolete output PDF with a labeled 2026 statutory DOCX adaptation and separate printable instructions. Template labels are inventoried. Approval of the adaptation remains open below.
 - [x] Implement the current supported-route gates and help screens for property/owner eligibility, proceeding date, prior owner postponement, publication, and the redemption election.
-- [x] Give users who do not know the recording date a source-finding help screen; the `unknown_recording_date` browser scenario passes. Improving real-world recovery from uncertainty remains part of scope and user research.
-- [x] Recompute filing dates after sale-date edits and use the Minnesota business-day calendar for planning. The `sale_date_review` browser scenario reaches urgent help after an edit to within 14 days. Legal counting rules remain open below.
+- [x] Provide recording-date help and recompute planning dates after sale-date edits. Broader help recovery and legal counting approval remain open below.
 - [x] Remove purported electronic-notary collection and preserve manual execution fields. Require an explicit choice about the five-week redemption tradeoff.
 - [x] Link the matching LawHelpMN resource in metadata, the introduction, downloads, and instructions, and include the shared branding theme.
-- [x] Fix the branding dependency, deadline-test dependencies/context, and namespace compatibility in [PR #5](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/5).
-- [x] Make the recordable affidavit text explicitly black, remove its colored rule, and add a formatting regression check in PR #5. Source checks and downloaded PDF inspection passed.
-- [x] Repair isolated Docker startup/readiness and run the current browser/PDF suite in [PR #3](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/3): 17 scenarios and 97 steps passed. This replaces the old October-only verification gap for the covered scenarios.
-- [x] Run all five unit tests and static validation on GitHub: zero static errors or warnings, with four informational findings. See TEST_RESULTS.md for run links.
-- [x] Prevent interrupted reports from being loaded as Cucumber configuration in [PR #6](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/6). Local Docker clean, repeated, interrupted, empty-file, and truncated-file cases were verified; PR checks passed.
-- [x] Prepare a local counsel review packet with nine decision items and nineteen proposed acceptance cases tied to screens, templates, and tests. It remains in ignored `env/`; preparation does not close any counsel decision.
+- [x] Fix dependencies and affidavit formatting in [PR #5](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/5), restore end-to-end tests in [PR #3](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/3), and fix interrupted-test reruns in [PR #6](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/6). Verification details and limitations are in [TEST_RESULTS.md](TEST_RESULTS.md).
+- [x] Prepare the counsel packet and publish the three linked [review requests](docs/counsel-review/README.md). Preparation does not close any counsel decision.
 
-## Remaining priorities
+## What can move next
 
-These are the unfinished portions of the original seven review areas. A passing implementation test does not check off a broader legal or operational decision.
+| Work | Who acts next | Dependency |
+| --- | --- | --- |
+| Finish technical edit/resume cases and investigate dependency warnings | Development | Can start now; see area 7 |
+| Prepare a client-facing affidavit/applicability supplement and complete sample packets | Development | Can start now; see area 1 |
+| Prepare office questions and usability/accessibility review scripts | Development | Can start now; see areas 4 and 5 |
+| Route the [three counsel requests](docs/counsel-review/README.md) and identify reviewers | Client/project lead | Requests are ready; delivery to reviewers and assignments are not recorded |
+| Approve legal rules, forms, and supported scope | Minnesota counsel and client | Written answers needed before implementing final legal behavior |
+| Confirm office procedures and user success | Recording offices, sheriff, counselors, and intended-user reviewers | Review materials and reviewer participation needed |
 
-- [ ] **P0 — Approve the replacement statutory affidavit.** Counsel must approve the adaptation, proceeding-date applicability and combined amendments, notice attachments/legal descriptions, and execution arrangements. Recording officials must review complete sample packets and layout. Close with approved wording/form version and documented acceptance for the supported route. The comparison Commerce blank still prints 2011; this adaptation is not represented as a newly issued numbered UCB form.
+Development can prepare proposals while review is pending. Record assumptions and keep proposed legal outcomes separate from approved acceptance criteria. Keep testing/unlisted status until release is authorized.
 
-- [ ] **P0 — Approve deadline and delivery instructions.** Resolve sections 645.15 and 645.151 separately for recording, sheriff filing, and attorney delivery, including what constitutes timely completion. Approve the cutoff/help wording and independent boundary examples; the existing categorical no-extension assertion remains unresolved. Distinguish planning dates from legally permissible completion dates. Decide whether to continue leaving the actual postponed sale date to confirmation rather than calculating it.
+## Priorities by stage
 
-- [ ] **P1 — Approve supported scope or extend excluded routes.** Decide whether older proceedings, estates, heirs, other representatives, and uncertain facts remain outside the product or receive additional reviewed forms/logic. Approve useful help and source-finding routes for each exclusion. Implement expansion only if selected; an approved, clearly explained scope limit can close that decision without supporting every possible user.
+All seven areas remain open overall. The completed steps below show progress without closing pending approvals. “Development” identifies work we can do; external reviewers still need to be assigned by the client/project lead.
 
-- [ ] **P1 — Validate the complete real-world workflow with counselors and offices.** Review authorized redacted notices and complete affidavit packets, Abstract/Torrens and multicounty routing, fees, delivery methods, recorded-copy turnaround, recipients, receipts, and sale-date confirmation. Observe intended users completing the steps and explaining the redemption tradeoff and that downloading does not file anything. Synthetic downloads do not establish office acceptance or user success.
+### 1. P0 — Replacement statutory affidavit
 
-- [ ] **P2 — Complete publication and accessibility acceptance.** Review legal-help wording, provider links, branding presentation, language/translation needs, mobile and keyboard use, screen-reader behavior, and PDF reading order with appropriate reviewers. Working dependencies, linked help, and tagged PDFs cover parts of implementation; the broader acceptance remains pending. Keep testing/unlisted metadata until release is authorized.
+- [x] **Preparation — Development:** Create the labeled 2026 DOCX adaptation, printable instructions, template inventory, and local counsel packet. Publish the [signatures and notarization request](docs/counsel-review/signatures-and-notarization.md) in [PR #8](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/8).
+- [ ] **Preparation — Development; can start now:** Prepare a client-facing supplement covering the full affidavit, proceeding-date applicability and combined 2026 amendments, notice attachments/legal descriptions, and complete sample packets for office review. The three published requests do not cover every approval in this area.
+- [ ] **Review — Minnesota counsel and recording officials; awaiting external review:** Approve the wording, applicability, required attachments, execution arrangements, and recordable packet/layout. The comparison Commerce blank still prints 2011; the adaptation is not represented as a newly issued numbered UCB form.
+- [ ] **Implementation — Development; after review:** Apply approved wording and packet changes, or document that reviewed portions need no change. Record the approved form version and supported route.
+- [ ] **Verification — Development and recording officials; after implementation:** Inspect complete rendered packets, test applicable proceeding-date boundaries against approved examples, and record office acceptance or required corrections.
 
-- [ ] **P1 — Establish redemption and signer facts.** Counsel must approve collection of the statutory redemption category, unknown/exceptional routes, each added signer's required facts, shared versus separate notarial appearances, and the plain-language redemption definition. Close by implementing the approved questions/form changes and independently approved acceptance cases. Names/signature-count tests do not establish who must sign.
+### 2. P0 — Deadline and delivery instructions
 
-- [ ] **P1 — Finish uncovered edit, resume, and document-validation cases.** Current baseline execution is complete above. Remaining checks include edits to owners, county, proceeding date, publication and election; previously saved/downloaded forms; next-day resume across Minnesota midnight; and help recovery beyond the covered scenarios. Obtain a documented compatible dependency set or disposition of the known server dependency-metadata warnings. Turn approved counsel/office decisions into expected outcomes before treating complete packets and recording/delivery procedures as verified.
+- [x] **Preparation — Development:** Publish the [deadline and delivery request](docs/counsel-review/deadline-and-delivery.md) with current wording, official sources, examples, and a requested duty-by-duty response table in PR #8.
+- [ ] **Review — Minnesota counsel; awaiting answers:** Resolve sections 645.15 and 645.151 separately for recording, sheriff filing, and attorney delivery, including what completes each act. Approve cutoff/help wording and independent boundary outcomes. The categorical no-extension assertion remains unresolved. Distinguish planning dates from legal completion deadlines and decide whether the postponed sale date should continue to require confirmation.
+- [ ] **Implementation — Development; after review:** Apply approved counting rules, completion requirements, delivery instructions, and help wording consistently in the interview and printable instructions.
+- [ ] **Verification — Development, with office confirmation where needed:** Test approved boundary dates, weekends, holidays, changed answers, and late/incomplete delivery scenarios; verify rendered instructions and document operational confirmation separately.
 
-## Next action and closure rule
+### 3. P1 — Supported scope and excluded routes
 
-Review the local counsel packet, obtain answers for the deadline, affidavit, redemption, and signer questions, then implement the approved decisions and acceptance cases. Office confirmation and counselor/user observations have their own owners and evidence.
+- [x] **Preparation — Development:** Implement current route gates/help and publish representative, uncertainty, and scope questions in the [eligibility and redemption request](docs/counsel-review/eligibility-and-redemption.md). The local packet also records proceeding-date questions.
+- [ ] **Review — Minnesota counsel and client; awaiting decisions:** Decide whether older proceedings, estates, heirs, other representatives, and uncertain facts stay excluded or receive reviewed forms/logic. Approve useful referral and source-finding routes. Area 1 also requires proceeding-date applicability approval.
+- [ ] **Implementation — Development; after review:** Implement the chosen scope and approved help routes. Expansion is required only if selected; a clearly explained, approved scope limit can close the scope decision.
+- [ ] **Verification — Development and counselor/user reviewers:** Verify each supported and excluded route, unknown answers, and recovery paths against approved outcomes; confirm that users understand the next action.
 
-Check off each remaining item only when its stated acceptance is recorded in the relevant source, decision, or test documentation. Split partially completed work into a completed checkbox and a concrete pending checkbox instead of leaving an outdated broad task unchanged.
+### 4. P1 — Complete real-world workflow
+
+- [x] **Preparation — Development:** Provide printable next steps and synthetic downloadable documents; current browser/PDF tests exercise downloads. This does not establish office acceptance or user success.
+- [ ] **Preparation — Development and client; can start now:** Assemble complete sample packets, office questions, and a user observation script. Obtain authorized redacted proceeding documents where available; record missing evidence rather than inventing it. Identify participating offices, counselors, and intended users.
+- [ ] **Review — Recording offices, sheriff, counselors, and counsel:** Confirm Abstract/Torrens and multicounty routing, fees, delivery methods, recorded-copy turnaround, recipients, receipts, and sale-date confirmation. Counsel resolves legal requirements; offices confirm their practices.
+- [ ] **Implementation — Development; after review:** Incorporate confirmed operational steps, packet requirements, and usable help into the interview and instructions.
+- [ ] **Verification — Offices and counselor/user reviewers, supported by development:** Review complete packets and observe intended users completing the workflow. Record whether users can explain the redemption tradeoff and that downloading does not file anything; resolve observed failures.
+
+### 5. P2 — Publication and accessibility
+
+- [x] **Implementation — Development, baseline only:** Add branding dependencies and matching help links, preserve testing/unlisted metadata, and provide tagged PDF output. Broader accessibility acceptance remains open.
+- [ ] **Preparation — Development; can start now:** Prepare a review checklist and representative mobile, keyboard, screen-reader, and PDF tasks; identify language/translation needs with the client.
+- [ ] **Review — Client, counsel for legal-help wording, and accessibility/user reviewers:** Review help/provider links, branding, language needs, and the proposed publication scope. Identify accessibility corrections and release requirements.
+- [ ] **Implementation — Development; after findings:** Correct mobile, keyboard, screen-reader, PDF reading-order, wording, and presentation issues; provide agreed language support.
+- [ ] **Verification — Development and appropriate reviewers:** Record accessibility and usability results and resolve material failures. Obtain client publication authorization after the other release requirements are satisfied; only then change testing/unlisted status.
+
+### 6. P1 — Redemption and signer facts
+
+- [x] **Preparation — Development:** Publish the [eligibility and redemption](docs/counsel-review/eligibility-and-redemption.md) and [signatures and notarization](docs/counsel-review/signatures-and-notarization.md) requests with current wording, sources, examples, and requested decisions in PR #8.
+- [ ] **Review — Minnesota counsel and client; awaiting answers:** Approve statutory redemption-category collection, unknown/exceptional routes, each signer's required facts, shared versus separate notarial appearances, the redemption definition, and informed-election wording. Record related client scope choices consistently with areas 1 and 3.
+- [ ] **Implementation — Development; after review:** Apply approved questions, help paths, signer/certificate changes, and completed execution arrangements. Preserve the ability to correct answers and regenerate documents.
+- [ ] **Verification — Development and counselor/user reviewers:** Test independently approved examples, multiple owners, uncertain information, and changed answers; inspect execution blocks and assess understanding of the redemption tradeoff. Name/signature-count tests alone do not establish who must sign.
+
+### 7. P1 — Edit, resume, and document verification
+
+- [x] **Preparation — Development:** Establish the baseline scenarios and execution evidence in [TEST_SCENARIOS.md](TEST_SCENARIOS.md) and [TEST_RESULTS.md](TEST_RESULTS.md); identify remaining coverage below.
+- [x] **Verification — Development, baseline only:** Pass the documented baseline checks. See [TEST_RESULTS.md](TEST_RESULTS.md) for coverage, evidence, and limitations.
+- [ ] **Preparation — Development; can start now:** Define independent expected outcomes for owner, county, proceeding-date, publication, and election edits; saved interviews and previously downloaded forms; next-day resume across Minnesota midnight; and additional help recovery. Separate technical expectations from legal outcomes that await review.
+- [ ] **Review — Development now; counsel/offices for dependent cases:** Review coverage and dependency-metadata warnings. Obtain approved legal/operational expected outcomes for complete packets and recording/delivery procedures before marking those cases accepted.
+- [ ] **Implementation — Development; technical work can start now:** Add missing regression scenarios and fix demonstrated stale-answer, resume, or document-generation defects. Document a compatible dependency set or the evidence-based disposition of known server dependency-metadata warnings.
+- [ ] **Verification — Development:** Run the added cases and baseline checks, inspect generated documents, and record results and limitations in TEST_RESULTS.md. Legal and office acceptance still require their own evidence.
+
+## Closure rule
+
+Check off only the specific step supported by a linked decision, test result, reviewed artifact, or recorded acceptance. Review preparation is complete for the three published requests; their legal answers remain pending. The full local packet and raw audit evidence remain in ignored `env/`.
+
+An area is complete when its required preparation, review, implementation, and verification steps are complete. An approved decision requiring no application change can satisfy implementation when that disposition is recorded. Shared approvals may support multiple areas, but each area's acceptance must be explicit. Final release requires legal/form approval, operational confirmation, technical verification, usability/accessibility acceptance, and client publication authorization.
