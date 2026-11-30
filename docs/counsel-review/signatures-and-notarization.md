@@ -2,6 +2,8 @@
 
 For Minnesota counsel and client review | November 30, 2026
 
+[All review requests](README.md)
+
 Please approve or correct the signer rules, sworn declarations, and signing instructions for this interview. We need approved wording and completed sample execution blocks before implementing the outstanding decisions below. Legal approval remains pending.
 
 ## Current wording and behavior
