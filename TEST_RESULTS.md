@@ -1,5 +1,7 @@
 # Verification results
 
+Local artifact housekeeping (November 30, 2026): existing root `.alkiln-artifacts/` output was moved to ignored `env/local-test-artifacts/2026-11-30/.alkiln-artifacts/`. All 340 files were preserved and SHA-256 verified; the archive has a local manifest and README. Historical local `.alkiln-artifacts/` references below refer to that archive. Runners and CI still recreate the original output path for new runs. Tracked `validation/` evidence and other `env/` records were retained. This move is not a new test run.
+
 ## Merged technical fixes and GitHub verification on November 25 2026
 
 PRs [#5](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/5), [#3](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/3), and [#6](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/6) are merged. The PR #6 head `062b87d822a64eaec0ed8f45a4208b0b294752d6` passed all three GitHub checks: push validation, PR validation, and E2E.
