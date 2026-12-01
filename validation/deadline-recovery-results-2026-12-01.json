@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-01",
+  "scope": "Local Docker investigation of repeated sale-date corrections from deadline help",
+  "finding": "No technical loop reproduced in the current working-tree interview. No application change made for this investigation.",
+  "unknowns": [
+    "The original sale date and site/build were not recalled. These tests do not identify the original incident cause.",
+    "Legal cutoff counting, delivery completion, and help wording remain pending Minnesota counsel review.",
+    "No hosted deployment or GitHub run was performed."
+  ],
+  "accepted_run": {
+    "scenarios_passed": 7,
+    "steps_passed": 91,
+    "hooks_passed": 14,
+    "exit_code": 0,
+    "raw_reports_local": "env/deadline-recovery/expanded/",
+    "artifacts_exported_and_sha256_verified": true
+  },
+  "preliminary_run": {
+    "scenarios_passed": 1,
+    "steps_passed": 22,
+    "exit_code": 0,
+    "raw_reports_local": "env/deadline-recovery/before/"
+  },
+  "expectations": [
+    "Repeated late corrections refresh cutoff text and retain help without downloads.",
+    "Reopening the same saved session and correcting the date to August 20, 2030 reaches filing notice with August 5, 2030 cutoff, then downloads.",
+    "Review edit to March 20, 2026 returns to help with March 5 cutoff. Correction to September 20, 2030 restores downloads and September 5 instructions without modifying earlier downloads.",
+    "Corrections from help to sales 14/15/16 days away respectively reach help/filing notice/filing notice under the existing rule.",
+    "Existing exactly-15-day completion, 14-day help, and sale-date document regeneration scenarios still pass."
+  ],
+  "environment": {
+    "server_image_id": "sha256:b2105de376b02275e18637aed25c3eaf0daf420d2b5f2dab45c8f8d5134637ee",
+    "browser_image_id": "sha256:84bcb2a7a6ac6010fd326efb84bc30a719b0002d2b1c80fce83030bc4bb980ee",
+    "docassemble": "1.10.7",
+    "AssemblyLine": "4.9.0",
+    "ALToolbox": "0.19.2",
+    "LawHelpMNBranding": "0.0.2",
+    "holidays": "0.109",
+    "ALKiln": "5.17.1",
+    "timezone": "America/Chicago",
+    "worker_pool": "solo",
+    "reports": "Docker Linux named volume, exported and hash-verified",
+    "server_oom_killed": false
+  },
+  "reproduce": "python tests/run_docker_e2e.py --tags '@deadline_recovery or @cutoff_today or @too_late or @sale_document_edit'",
+  "actual_local_runner": "env/deadline-recovery/run_local.py (cached pinned images; working-tree question copied before startup; current feature and harness mounted read-only)",
+  "source_sha256": {
+    "tests/check_distribution.py": "ea8637b85487e4e7ffcfc8f892151c316d9d617687c91b9c02d3ea017707164b",
+    "tests/cucumber.cjs": "04314216ad2bb4973bba9a1efc2e3e91bc3ad3f93e6820f3c9b0393ba86899a0",
+    "tests/Dockerfile.alkiln": "81bdaea189ed4711702ceb28c2ef859dd8e3b34d7f0cf1fdc43b3b3727d30474",
+    "tests/Dockerfile.docassemble": "22280e170dd15b21adff6f96f4a408272ec1ac9d2cb37dab463d6716b18bdc5d",
+    "tests/edit_resume_steps.cjs": "4b7984e69a52d008df72eeb80b7f03850b0a94f4eda77bf32c30189e8c47c944",
+    "tests/install_clock_fixture.py": "33b59ecc820cc7d831d55f197e2f9a7246d781a82940da339a1cf07b623b0861",
+    "tests/run_alkiln.py": "276c010265a553cbcfc8058d5b4eae6b0257d03de7dbe897f9029866dad2f968",
+    "tests/run_alkiln_ci.py": "18d5f4b3ae814f097948c64a7e9948f23df68ddb2fc5b31158e597448f460929",
+    "tests/run_docker_e2e.py": "526c15514f488f761657a814deab45fc152cb7939f4b81c97a563361b8ce2a80",
+    "tests/steps.cjs": "0343558778a40d96fd1594dee4aabffa0c73eabccc747e17617c9796a7badbe8",
+    "tests/test_deadlines.py": "6a0491b9c0031b4e653b7097f80882f36207611e05808127df1aa19c723a398f",
+    "tests/test_templates.py": "d0f010733c9aad00382a973e4c2ad07fbd663e9b277742cba7c3168a6cc13917",
+    "tests/fixtures/clock_resume.yml": "da50ae3e90a14ef50be8515c11f286cd6bfe1adc50a4c2633b87a9ee57fd5aa6",
+    "tests/fixtures/foreclosure_test_clock.py": "02ee38f524cc2e8688bf2bb8b9a143febbb8bd2901cfc7e7df20dbe5f218f058",
+    "tests/fixtures/midnight_resume.feature": "8a8b87494d56c5956b0193c9bb6046ed00f0d1a24ed15fc911a2f3cbb0aac1fb",
+    "docassemble/__init__.py": "07db1e5dbe73602d517aefe4d21fce8a45de2666dc5b7c37c0b20fcae97ca54a",
+    "docassemble/ForeclosureSalePostponement/__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+    "docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml": "59eb28aad4b2858d65428ed9977f44e78d743b46fd3cd10a28454b81c9db95ed",
+    "docassemble/ForeclosureSalePostponement/data/sources/2026-chapter-51.html": "bf964ef267096ef449b65f5b59ce55eb3805f97a78a9475c9931e1c3474c0f8e",
+    "docassemble/ForeclosureSalePostponement/data/sources/deadline_recovery.feature": "fc6d6285b1cc29c109d2a794d8cf9bb2407e3fbca57858e1851a341741bcc241",
+    "docassemble/ForeclosureSalePostponement/data/sources/edit_resume.feature": "191cc2df4e601a6f1a63a347997674ab187ce6935aacca6500d786467c3c0c60",
+    "docassemble/ForeclosureSalePostponement/data/sources/end_to_end.feature": "b4fabc6e05d67d0c25e76066538f84e4c4ed7ed9e7f5ed62273a7c48deb49858",
+    "docassemble/ForeclosureSalePostponement/data/sources/lawhelpmn-september-2026-affidavit.pdf": "e00cb596e51648b9f8a6ade40070f0388d98964f6efdc2584de71b9e35a2910f",
+    "docassemble/ForeclosureSalePostponement/data/sources/partial_resume.feature": "6e3da285c445b7c43290f822595b60f83ed515b993da22dcffebfddf632c6c0d",
+    "docassemble/ForeclosureSalePostponement/data/sources/README.md": "caa1534f695c9928fbcc168a0fa9bcdf4f60069f71614e89a3a37b7334b47492",
+    "docassemble/ForeclosureSalePostponement/data/sources/scenarios.feature": "63273e31d5d33e9a7a568fb7c023394f992e200cc5fa6c129fee3f7e254bf8cd",
+    "docassemble/ForeclosureSalePostponement/data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+    "docassemble/ForeclosureSalePostponement/data/static/README.md": "efc49cab70460eccaaa163024bb6c81070bdf414ac18411449a417c4274bb878",
+    "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx": "2fdf314937df282132a69dbca57d8c0a0323bb5ded99ffd6fe1c69cfaad059e1",
+    "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx": "ea9d4c1502a65537c4262785377262713c32d0c9137362e3c65ba6215feb1563",
+    "docassemble/ForeclosureSalePostponement/data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad"
+  },
+  "scenarios": [
+    {
+      "name": "Repeated corrections escape help only when the corrected date allows time",
+      "steps": 40,
+      "status": "passed"
+    },
+    {
+      "name": "A correction rechecks the current cutoff boundary",
+      "steps": 8,
+      "status": "passed"
+    },
+    {
+      "name": "A correction rechecks the current cutoff boundary",
+      "steps": 8,
+      "status": "passed"
+    },
+    {
+      "name": "A correction rechecks the current cutoff boundary",
+      "steps": 8,
+      "status": "passed"
+    },
+    {
+      "name": "Sale-date edits refresh the affidavit and printable deadline instructions",
+      "steps": 25,
+      "status": "passed"
+    },
+    {
+      "name": "Rosa acts exactly 15 days before sale",
+      "steps": 10,
+      "status": "passed"
+    },
+    {
+      "name": "Rosa has only 14 days before sale",
+      "steps": 6,
+      "status": "passed"
+    }
+  ]
+}

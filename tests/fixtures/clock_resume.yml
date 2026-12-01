@@ -1,0 +1,11 @@
+# Installed only in the disposable Docker server by --clock-tests.
+---
+initial: true
+code: |
+  # Run before the included controller, including on saved-session requests.
+  import foreclosure_test_clock
+  today = foreclosure_test_clock.today
+  assert today().format("yyyy-MM-dd") == foreclosure_test_clock.today().format("yyyy-MM-dd"), "Controlled date provider is not active"
+---
+include:
+  - docassemble.ForeclosureSalePostponement:foreclosure_sale_postponement.yml

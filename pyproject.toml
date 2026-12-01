@@ -27,6 +27,7 @@ dependencies = [
 Homepage = "https://docassemble.org"
 
 [tool.setuptools.packages.find]
+include = ["docassemble", "docassemble.*"]
 where = [
     ".",
 ]

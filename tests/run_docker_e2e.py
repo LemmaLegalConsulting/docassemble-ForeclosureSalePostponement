@@ -26,6 +26,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8091)
     parser.add_argument('--keep-server', action='store_true')
+    parser.add_argument('--clock-tests', action='store_true',
+                        help='Run only the test-wrapper midnight-resume scenarios with a controlled interview date')
     parser.add_argument('--tags', default=os.environ.get('ALKILN_TAG_EXPRESSION', ''))
     args = parser.parse_args()
     suffix = secrets.token_hex(4)
@@ -52,7 +54,7 @@ def main():
     config = private / 'config'
     config.mkdir()
     (config / 'config.yml').write_text(
-        'debug: true\ntimezone: America/Chicago\npreloaded modules:\n'
+        'debug: true\ntimezone: America/Chicago\nmax celery processes: 1\npreloaded modules:\n'
         '  - docassemble.ALToolbox.ThreePartsDate\n', encoding='utf-8',
     )
     server_env = private / 'server.env'
@@ -71,6 +73,10 @@ def main():
         'BRANCH_NAME=' + branch,
         'ALKILN_TAG_EXPRESSION=' + args.tags, '_ORIGIN=github',
     ]) + '\n', encoding='utf-8')
+    if args.clock_tests:
+        with browser_env.open('a', encoding='utf-8') as stream:
+            stream.write('ALKILN_FEATURE_GLOB=/workspace/tests/fixtures/midnight_resume.feature\n'
+                         'FORECLOSURE_TEST_CLOCK_FILE=/test-clock/clock.txt\n')
     result, server_started, network_created = 1, False, False
     try:
         print('Building the server with packages installed before startup.', flush=True)
@@ -96,10 +102,16 @@ def main():
                 raise TimeoutError('Docassemble readiness check exceeded 600 seconds')
             time.sleep(2)
         print('Server ready. Running selected features and PDF assertions.', flush=True)
+        clock_mounts = []
+        if args.clock_tests:
+            run('docker', 'exec', server, '/usr/share/docassemble/local3.14/bin/python',
+                '/tmp/foreclosure-source/tests/install_clock_fixture.py')
+            clock_mounts = ['--mount', f'type=bind,source={config},target=/test-clock']
         completed = subprocess.run([
             'docker', 'run', '--rm', '--name', browser, '--network', network,
             '--memory', '1g', '--env-file', str(browser_env),
             '--mount', f'type=bind,source={artifacts},target=/workspace/.alkiln-artifacts/ci',
+            *clock_mounts,
             browser,
         ], cwd=ROOT)
         result = completed.returncode
@@ -108,7 +120,7 @@ def main():
             logs = subprocess.run(['docker', 'logs', server], cwd=ROOT, capture_output=True, text=True)
             text = (logs.stdout + logs.stderr).replace(api_key, '[redacted]').replace(password, '[redacted]')
             (artifacts / 'server-startup.log').write_text(text, encoding='utf-8')
-        metadata = dict(source_sha256=hashes, tags=args.tags, exit_code=result,
+        metadata = dict(source_sha256=hashes, tags=args.tags, clock_tests=args.clock_tests, exit_code=result,
                         server_image='jhpyle/docassemble@sha256:c0b0a707a6cd2149d5777ee83af1ea1de544210e597371eac93e67a1503c395c',
                         alkiln='5.17.1', timezone='America/Chicago')
         (artifacts / 'run-metadata.json').write_text(json.dumps(metadata, indent=2), encoding='utf-8')

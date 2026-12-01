@@ -1,5 +1,7 @@
 from pathlib import Path
 import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import yaml
 from pluggy import HookimplMarker
@@ -33,6 +35,7 @@ class FilingDates(unittest.TestCase):
         controller = next(block["code"] for block in blocks if block.get("mandatory") and "filing_cutoff =" in block.get("code", ""))
         # Execute the interview's calculation, including review-cycle recomputation.
         cls.calculation = compile(controller[controller.index("filing_cutoff ="):controller.index("if today() > filing_cutoff:")], str(INTERVIEW), "exec")
+        cls.deadline_gate = compile(controller[controller.index("filing_cutoff ="):controller.index("deadline_notice")], str(INTERVIEW), "exec")
 
     def dates(self, sale, namespace=None):
         if namespace is None:
@@ -69,6 +72,24 @@ class FilingDates(unittest.TestCase):
         self.assertIn("Plan to finish recording and delivery by: July 2, 2026", text)
         self.assertIn("15 days before the sale: July 5, 2026", text)
         self.assertIn("Weekends and holidays do not extend the legal cutoff", text)
+
+    def test_resumed_state_rechecks_deadline_across_minnesota_midnight(self):
+        # Controlled clock at the gate, not a change to the host/server clock.
+        # UTC date stays constant; Minnesota crosses midnight in CST and CDT.
+        for sale, before, after in [
+            ("2026-12-16", "2026-12-02T05:59:00+00:00", "2026-12-02T06:01:00+00:00"),
+            ("2027-07-16", "2027-07-02T04:59:00+00:00", "2027-07-02T05:01:00+00:00"),
+        ]:
+            with self.subTest(sale=sale):
+                state = self.dates(sale)
+                for instant, blocked in [(before, False), (after, True)]:
+                    local_date = datetime.fromisoformat(instant).astimezone(ZoneInfo("America/Chicago")).date()
+                    state["today"] = lambda day=local_date: as_datetime(str(day), timezone="America/Chicago")
+                    if blocked:
+                        with self.assertRaisesRegex(NameError, "deadline_help"):
+                            exec(self.deadline_gate, state)
+                    else:
+                        exec(self.deadline_gate, state)
 
 
 if __name__ == "__main__":

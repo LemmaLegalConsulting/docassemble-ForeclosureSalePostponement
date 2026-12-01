@@ -52,7 +52,7 @@ setup(name='docassemble.ForeclosureSalePostponement',
       author_email='alsauber@mnlegalservices.org',
       license='MIT',
       url='https://docassemble.org',
-      packages=find_namespace_packages(),
+      packages=find_namespace_packages(include=['docassemble', 'docassemble.*']),
       install_requires=[
           'docassemble.ALToolbox',
           'docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main',

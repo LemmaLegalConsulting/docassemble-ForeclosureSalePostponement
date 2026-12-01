@@ -2,8 +2,12 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const alkiln=process.env.ALKILN_PATH;
-const {Then}=require(path.join(alkiln,'node_modules/@cucumber/cucumber'));
+const {Then,setDefaultTimeout}=require(path.join(alkiln,'node_modules/@cucumber/cucumber'));
+// Hooks run before a feature can set its 90-second limit. Bound setup and
+// reporting by that same limit; do not retry actions or suppress hook failures.
+setDefaultTimeout(90000);
 const scope=require(path.join(alkiln,'lib/scope'));
+require('./edit_resume_steps.cjs');
 // Docassemble now uses div.da-button-set instead of fieldset for these controls.
 // Restrict the compatibility change to selectors; keep ALKiln navigation/assertions.
 scope.continue_button_selector='.da-field-buttons button[type="submit"].btn-primary';

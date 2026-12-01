@@ -51,14 +51,28 @@ python tests/run_docker_e2e.py
 # Optional: leave the disposable server available for a browser walkthrough.
 python tests/run_docker_e2e.py --port 8091 --keep-server
 # Optional representative smoke test; the default runs every feature.
-python tests/run_docker_e2e.py --tags @e2e
+python tests/run_docker_e2e.py --tags '@e2e'
+# Edit, help-recovery, saved-session, and regenerated-document regressions.
+python tests/run_docker_e2e.py --tags '@edit_resume'
+# Deadline-help corrections, cutoff boundaries, and refreshed sale-date documents.
+python tests/run_docker_e2e.py --tags '@deadline_recovery or @cutoff_today or @too_late or @sale_document_edit'
+# Opt-in browser tests of saved sessions across controlled Minnesota midnight.
+python tests/run_docker_e2e.py --clock-tests
 ```
 
 This needs only Python, Git, and Docker on the host. It builds from tracked and unignored working-tree files, including uncommitted changes. Ignored `env/` audit material is excluded. The server and browser images are pinned by digest; ALKiln is pinned to 5.17.1. Chromium and Poppler run in a separate test container.
 
 The interview package and dependencies are installed while building the server image, before web workers start. The isolated config preloads `docassemble.ALToolbox.ThreePartsDate`, then readiness is checked at `/health_check?ready=1`. This replaces PR #3's asynchronous API install followed by a worker restart and root-page polling. It keeps the verified Lemma branding fork, so the older PR's duplicate local theme wrapper is unnecessary.
 
+Package discovery is restricted to the `docassemble` namespace in both declarations. After installation, the image build runs `tests/check_distribution.py` against the actual distribution inventory: the interview and both templates must be present, while test/local-tool namespaces and controlled-clock fixtures must be absent. Test scripts still exist in the disposable source snapshot for verification; they are not installed as application packages.
+
 The runner uses unique container/network names and binds the demo only to localhost. By default it removes its containers and network after testing; `--keep-server` prints the retained server's name and URL. It does not stop or alter existing Docassemble containers. Raw reports and downloads go to ignored `.alkiln-artifacts/ci/`. Disposable configuration and credentials go to `.alkiln-artifacts/docker/` and are excluded from the CI artifact upload. Source hashes and the exit code are retained in `run-metadata.json`.
+
+The disposable server limits background Celery concurrency to one to reduce memory pressure during repeated PDF generation. This does not change application answers or assertions.
+
+`--clock-tests` runs only `tests/fixtures/midnight_resume.feature`. It installs a test-only wrapper interview and date provider into the disposable server; neither is included in the shipped interview. The browser writes explicit UTC instants to a shared test file, and the wrapper's `today()` converts them to Minnesota dates. The scenarios close the original tab and reopen the same persisted session across standard-time and daylight-time midnight boundaries, require deadline help without download links, and recover after correcting the sale date. Host, browser, and database clocks remain unchanged. These are controlled-date integration tests, not an overnight endurance test or legal approval of the cutoff rule.
+
+The default run uses the ordinary interview and every feature under `data/sources/`; clock fixtures live outside that directory and require the separate opt-in run. The workflow includes a separate `clock_resume` job to run them automatically when published. `ALKILN_FEATURE_GLOB` selects the fixture for that run. Preserve each run's reports before another run overwrites the output filenames. Keep private configuration and raw session/download URLs in ignored local storage; publish only sanitized summaries.
 
 Both browser runners explicitly select `tests/cucumber.cjs` and write JSON results as
 `cucumber-results.json`. Cucumber otherwise discovers `cucumber.json` as configuration;
@@ -66,6 +80,10 @@ an empty or truncated report left by an interruption can then prevent startup. T
 explicit configuration also lets reruns tolerate old `cucumber.json` artifacts without
 deleting them. A partial report remains evidence of an incomplete run until a new run
 finishes successfully; use the matching console output, summary, and exit code.
+
+On Docker Desktop for Windows, a long local run returned `ENOMEM` while ALKiln wrote reports through the shared-folder mount. All interview assertions passed, but two reporting hooks failed, so that run was not accepted. Accepted local qualification uses one Cucumber process per feature, a Docker named volume at `/workspace/.alkiln-artifacts/ci`, and a `tar` export after each browser exits. Every copied file is SHA-256 verified before removing its volume; the aggregate must exactly match all original feature reports. Setup/reporting hooks are bounded at 90 seconds, matching the feature steps, rather than ALKiln's earlier 30-second default.
+
+The exact local scripts and both failed and successful evidence remain under ignored `env/edit-resume/2026-11-30/`. The final clock-only retry kept both Celery queues active with `--pool=solo` in that disposable server to reduce memory use; original and modified worker scripts are preserved locally. No shipped application code or host clock is changed by that override. The default runner still uses one Cucumber process and a live bind mount; automating feature isolation, volume storage, and interrupted-export recovery remains a follow-up. The prepared GitHub jobs have not run, and reporting/setup failures must not be treated as passing interview tests.
 
 ### Existing installed-server runner
 

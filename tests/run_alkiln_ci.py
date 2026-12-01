@@ -35,5 +35,5 @@ command = [
 tags = os.environ.get("ALKILN_TAG_EXPRESSION", "").strip()
 if tags:
     command += ["--tags", tags]
-command += [str(sources / "*.feature")]
+command += [os.environ.get("ALKILN_FEATURE_GLOB", str(sources / "*.feature"))]
 sys.exit(subprocess.run(command, cwd=artifacts, env=os.environ.copy()).returncode)
