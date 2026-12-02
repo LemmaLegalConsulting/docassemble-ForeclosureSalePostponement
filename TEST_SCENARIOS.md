@@ -33,6 +33,10 @@ Inspect long-answer pagination, signatures, mobile/keyboard navigation, and PDF 
 
 These expectations follow technical invariants and the existing supported route. They do not establish that the screening or deadline rules are legally approved.
 
+Every independent scenario must start a fresh Chromium browser and Docassemble session. The runner rejects a reused server session ID when starting a new interview. Resume steps intentionally retain the same saved session within their scenario. Cleanup follows ALKiln reporting and must stop the owned browser process before the next scenario; a failed cleanup remains a failed hook.
+
+API-readiness tests require authenticated access before browser setup, reject HTTP 403 without exposing the credential, and bound an unresponsive API request. A failed preflight must stop the runner before Cucumber begins polling server status.
+
 | Tag | Expected outcome |
 | --- | --- |
 | `gate_recovery` | Changing the proceeding date to April 21, publication to No/unknown, redemption election to No, prior postponement to Yes, or homestead to No leads to the matching help screen without download links. Correcting that answer restores downloads while retaining the completed owner and county answers. |
@@ -49,6 +53,8 @@ These expectations follow technical invariants and the existing supported route.
 PDF assertions inspect actual downloads, including separate affidavit and instruction files, and count exact signature-label lines rather than matching the signatures heading. Clock cases use `tests/fixtures/clock_resume.yml`, which includes the ordinary interview and overrides only the date provider in the disposable server. See [DEVELOPMENT.md](DEVELOPMENT.md) for commands and [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence.
 
 The Docker build also checks the installed package inventory: required interview/template resources must be present and test/local-tool namespaces and clock fixtures must be excluded. This check inspects the built distribution rather than assuming that source-directory placement keeps test files out of the wheel.
+
+The separate `tests/fixtures/browser_lifecycle.feature` injects browser faults without changing interview answers. `@tab_cleanup` leaves extra tabs whose individual close calls never resolve; the next scenario must use a different browser with one page. `@cleanup_failure` stalls browser shutdown and must fail its cleanup hook after the owned process is terminated. Node cleanup tests additionally verify normal exit, rejected/unfinished shutdown, and that an unrelated child process remains untouched. This negative probe is not a passing interview scenario and is excluded from the ordinary feature glob.
 
 ## Remaining review limitations
 

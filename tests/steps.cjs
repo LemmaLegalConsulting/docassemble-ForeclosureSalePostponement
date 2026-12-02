@@ -7,7 +7,25 @@ const {Then,setDefaultTimeout}=require(path.join(alkiln,'node_modules/@cucumber/
 // reporting by that same limit; do not retry actions or suppress hook failures.
 setDefaultTimeout(90000);
 const scope=require(path.join(alkiln,'lib/scope'));
+// ALKiln loads with new_session=1. Enforce the server-side boundary too, while
+// deliberate saved-session resumes use their separate helper within a scenario.
+const startedSessions=new Set();
+const loadInterview=scope.load;
+scope.load=async (...args)=>{
+ const result=await loadInterview(...args);
+ const vars=await scope.page.evaluate(()=>get_interview_variables());
+ if(!vars.uid || !vars.i)throw Error('New interview has no server session identity');
+ const sessionHash=require('node:crypto').createHash('sha256').update(vars.uid).digest('hex');
+ if(startedSessions.has(sessionHash))throw Error('New interview reused an earlier Docassemble session');
+ startedSessions.add(sessionHash);
+ fs.appendFileSync(path.join(scope.paths.artifacts,'browser-lifecycle.jsonl'),
+  JSON.stringify({event:'new-interview-session',scenario_id:scope.scenario_id,session_sha256:sessionHash})+'\n');
+ return result;
+};
 require('./edit_resume_steps.cjs');
+if (process.env.ALKILN_BROWSER_LIFECYCLE_PROBE === '1') {
+ require('./fixtures/browser_lifecycle_steps.cjs');
+}
 // Docassemble now uses div.da-button-set instead of fieldset for these controls.
 // Restrict the compatibility change to selectors; keep ALKiln navigation/assertions.
 scope.continue_button_selector='.da-field-buttons button[type="submit"].btn-primary';

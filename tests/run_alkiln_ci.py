@@ -4,6 +4,9 @@ import json
 import os
 import subprocess
 import sys
+from server_readiness import verify_developer_api
+
+verify_developer_api(os.environ['SERVER_URL'], os.environ['DOCASSEMBLE_DEVELOPER_API_KEY'])
 
 repo = Path(__file__).resolve().parents[1]
 alkiln = Path(os.environ["ALKILN_PATH"]).resolve()
@@ -25,6 +28,7 @@ command = [
     # Cucumber 9 joins config paths to cwd, including absolute paths.
     "--config", os.path.relpath(repo / "tests/cucumber.cjs", artifacts),
     "--require", str(helper),
+    "--require", str(repo / "tests/browser_lifecycle.cjs"),
     "--require", str(alkiln / "lib/index.js"),
     "--require", str(repo / "tests/steps.cjs"),
     "--exit",

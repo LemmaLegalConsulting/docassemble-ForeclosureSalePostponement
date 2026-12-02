@@ -108,7 +108,7 @@ def main():
                 '/tmp/foreclosure-source/tests/install_clock_fixture.py')
             clock_mounts = ['--mount', f'type=bind,source={config},target=/test-clock']
         completed = subprocess.run([
-            'docker', 'run', '--rm', '--name', browser, '--network', network,
+            'docker', 'run', '--rm', '--init', '--name', browser, '--network', network,
             '--memory', '1g', '--env-file', str(browser_env),
             '--mount', f'type=bind,source={artifacts},target=/workspace/.alkiln-artifacts/ci',
             *clock_mounts,

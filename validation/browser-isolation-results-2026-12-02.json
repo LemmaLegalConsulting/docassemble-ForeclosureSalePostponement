@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "3f9a890a7f6ce3f7cac5b79467143b409208925d",
+  "github_failure": {
+    "run_id": 46753175824,
+    "job_id": 143021519566,
+    "ordinary_scenarios_passed": 33,
+    "setup_timeout_scenarios": 1,
+    "setup_timeout_seconds": 90,
+    "evidence": "Before timed out before assigning the new scenario ID. The debug report later records that unfinished hook writing a heading into the next scenario.",
+    "limit": "The failed run does not identify which of browser.pages(), page.close(), or browser.newPage() stalled."
+  },
+  "changes": [
+    "Fresh Chromium process/profile per scenario, closed after upstream reporting, sign-out and session cleanup.",
+    "Every new interview requires a previously unseen Docassemble session ID; deliberate resumes preserve their own session within that scenario.",
+    "Browser.close bounded at 15 seconds plus bounded exit checks; cleanup failure kills only the owned child and remains a failing hook.",
+    "Docker browser uses --init for child reaping; no timeout increase, retries, or assertion suppression.",
+    "Authenticated developer-API preflight fails before Cucumber on an invalid credential or unavailable API."
+  ],
+  "accepted_runs": [
+    {
+      "folder": "env/browser-isolation/2026-12-02/final-full-suite/",
+      "exit_code": 0,
+      "scenarios": 34,
+      "steps": 354,
+      "lifecycle_hooks": 136,
+      "artifact_exports_sha256_verified": true
+    },
+    {
+      "folder": "env/browser-isolation/2026-12-02/final-clock-suite/",
+      "exit_code": 0,
+      "scenarios": 2,
+      "steps": 28,
+      "lifecycle_hooks": 8,
+      "artifact_exports_sha256_verified": true
+    },
+    {
+      "folder": "env/browser-isolation/2026-12-02/valid-api-tab-cleanup/",
+      "exit_code": 0,
+      "scenarios": 2,
+      "steps": 4,
+      "lifecycle_hooks": 8,
+      "artifact_exports_sha256_verified": true
+    }
+  ],
+  "expected_failure_probes": [
+    {
+      "folder": "env/browser-isolation/2026-12-02/valid-api-before-unclosable-tabs/",
+      "exit_code": 1,
+      "scenarios": 2,
+      "steps": 4,
+      "lifecycle_hooks": 4,
+      "artifact_exports_sha256_verified": true
+    },
+    {
+      "folder": "env/browser-isolation/2026-12-02/valid-api-shutdown-failure/",
+      "exit_code": 1,
+      "scenarios": 1,
+      "steps": 2,
+      "lifecycle_hooks": 4,
+      "artifact_exports_sha256_verified": true
+    }
+  ],
+  "cleanup_unit_tests": {
+    "passed": 4,
+    "failed": 0,
+    "checks": [
+      "normal exit",
+      "hung close; unrelated child preserved",
+      "rejected close",
+      "close resolves without process exit"
+    ]
+  },
+  "python_unit_tests": {
+    "passed": 9,
+    "failed": 0,
+    "includes": "Existing six deadline/template tests and three authenticated-API readiness tests"
+  },
+  "invalid_api_preflight_probe": {
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "http_status": 403,
+    "scenario_started": false,
+    "credential_exposed": false
+  },
+  "limits": [
+    "The local full suite used Linux-volume reports, cached qualified server/browser images, current read-only harness mounts, unchanged application code, and solo Celery workers.",
+    "Two earlier full attempts were interrupted by Docker/VM failures and lost client connections; neither is a passing run. Their artifacts were retained before the user restarted Docker and updated the apps.",
+    "An additional local run was discarded after a 504 and discovery that the temporary local runner used a 40-character key rejected by the pinned server, which requires 32 characters. The shipped Docker runner already used 32. Final qualification used a clean disposable server, verified API access, and final sources; another short run stopped for the HTTP-response-close source correction is not counted.",
+    "Windows live-bind reporting reliability, dependency metadata conflicts, and counsel/office acceptance remain open.",
+    "GitHub checks for this follow-up have not been monitored."
+  ],
+  "source_sha256": {
+    "tests/browser_cleanup.cjs": "0aeb7065f67190597d255eb5e1e4fe10085ba9a84bf60b45d2a43e74ad21846f",
+    "tests/browser_cleanup.test.cjs": "e93a919089d576c58fb3f97865c6128a611786a5d09dbba070f051d93217744e",
+    "tests/browser_lifecycle.cjs": "7e72f6a171321df97e7ba9a59184b1a9e3213c5d34b16c359097644415a73208",
+    "tests/check_distribution.py": "ea8637b85487e4e7ffcfc8f892151c316d9d617687c91b9c02d3ea017707164b",
+    "tests/cucumber.cjs": "04314216ad2bb4973bba9a1efc2e3e91bc3ad3f93e6820f3c9b0393ba86899a0",
+    "tests/Dockerfile.alkiln": "507fb4e280b4dc8a1e5763b5924a30025f61a56f778fe4b52bdd8667081eb42f",
+    "tests/Dockerfile.docassemble": "22280e170dd15b21adff6f96f4a408272ec1ac9d2cb37dab463d6716b18bdc5d",
+    "tests/edit_resume_steps.cjs": "4b7984e69a52d008df72eeb80b7f03850b0a94f4eda77bf32c30189e8c47c944",
+    "tests/install_clock_fixture.py": "33b59ecc820cc7d831d55f197e2f9a7246d781a82940da339a1cf07b623b0861",
+    "tests/run_alkiln.py": "7bd00a38b86aeb1ed79a6c55cd77be23a91004dd51a865422a94f417df8bdf67",
+    "tests/run_alkiln_ci.py": "8d9f13f3e7a4632fe08a79cf87e5e0195182323593eab6c0e885d6acedb16627",
+    "tests/run_docker_e2e.py": "779f2e0268a14a70c0e1e9f606194983f6808334fb19331d4e67fff7fbc0c215",
+    "tests/server_readiness.py": "53822c14dfabb59d6f6b006f7236276ffba04102ad027d1e55918bb07c34397f",
+    "tests/steps.cjs": "673f5b74fcaa229e2c913c26f9c888cea0654a37bd36afa153688e2da3fbfd6c",
+    "tests/test_deadlines.py": "6a0491b9c0031b4e653b7097f80882f36207611e05808127df1aa19c723a398f",
+    "tests/test_server_readiness.py": "5fc9ec94b981f898b37ff0d115091aa42c85d73175e37722f5ce18dc9aaff45b",
+    "tests/test_templates.py": "d0f010733c9aad00382a973e4c2ad07fbd663e9b277742cba7c3168a6cc13917",
+    "tests/fixtures/browser_lifecycle.feature": "1d1a533660d5150b246e4df24f7d56daa2b76048091be9f16d322b8ce9bb417b",
+    "tests/fixtures/browser_lifecycle_steps.cjs": "812009ec4e1f37f1523e3053652222574dff36860d67e2795789f13dda100edf",
+    "tests/fixtures/clock_resume.yml": "da50ae3e90a14ef50be8515c11f286cd6bfe1adc50a4c2633b87a9ee57fd5aa6",
+    "tests/fixtures/foreclosure_test_clock.py": "02ee38f524cc2e8688bf2bb8b9a143febbb8bd2901cfc7e7df20dbe5f218f058",
+    "tests/fixtures/midnight_resume.feature": "8a8b87494d56c5956b0193c9bb6046ed00f0d1a24ed15fc911a2f3cbb0aac1fb",
+    "docassemble/__init__.py": "07db1e5dbe73602d517aefe4d21fce8a45de2666dc5b7c37c0b20fcae97ca54a",
+    "docassemble/ForeclosureSalePostponement/__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+    "docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml": "59eb28aad4b2858d65428ed9977f44e78d743b46fd3cd10a28454b81c9db95ed",
+    "docassemble/ForeclosureSalePostponement/data/sources/2026-chapter-51.html": "bf964ef267096ef449b65f5b59ce55eb3805f97a78a9475c9931e1c3474c0f8e",
+    "docassemble/ForeclosureSalePostponement/data/sources/deadline_recovery.feature": "fc6d6285b1cc29c109d2a794d8cf9bb2407e3fbca57858e1851a341741bcc241",
+    "docassemble/ForeclosureSalePostponement/data/sources/edit_resume.feature": "191cc2df4e601a6f1a63a347997674ab187ce6935aacca6500d786467c3c0c60",
+    "docassemble/ForeclosureSalePostponement/data/sources/end_to_end.feature": "b4fabc6e05d67d0c25e76066538f84e4c4ed7ed9e7f5ed62273a7c48deb49858",
+    "docassemble/ForeclosureSalePostponement/data/sources/lawhelpmn-september-2026-affidavit.pdf": "e00cb596e51648b9f8a6ade40070f0388d98964f6efdc2584de71b9e35a2910f",
+    "docassemble/ForeclosureSalePostponement/data/sources/partial_resume.feature": "6e3da285c445b7c43290f822595b60f83ed515b993da22dcffebfddf632c6c0d",
+    "docassemble/ForeclosureSalePostponement/data/sources/README.md": "caa1534f695c9928fbcc168a0fa9bcdf4f60069f71614e89a3a37b7334b47492",
+    "docassemble/ForeclosureSalePostponement/data/sources/scenarios.feature": "63273e31d5d33e9a7a568fb7c023394f992e200cc5fa6c129fee3f7e254bf8cd",
+    "docassemble/ForeclosureSalePostponement/data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+    "docassemble/ForeclosureSalePostponement/data/static/README.md": "efc49cab70460eccaaa163024bb6c81070bdf414ac18411449a417c4274bb878",
+    "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx": "2fdf314937df282132a69dbca57d8c0a0323bb5ded99ffd6fe1c69cfaad059e1",
+    "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx": "ea9d4c1502a65537c4262785377262713c32d0c9137362e3c65ba6215feb1563",
+    "docassemble/ForeclosureSalePostponement/data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad"
+  }
+}
