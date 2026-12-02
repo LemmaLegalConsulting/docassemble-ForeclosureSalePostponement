@@ -1,6 +1,6 @@
 # Minnesota foreclosure postponement signatures and notarization review
 
-For Minnesota counsel and client review | November 30, 2026
+For Minnesota counsel and client review | Updated December 2, 2026
 
 [All review requests](README.md)
 
@@ -10,15 +10,15 @@ Please approve or correct the signer rules, sworn declarations, and signing inst
 
 The owner-name screen says:
 
-> You will sign this affidavit as an owner. Next, you can add any other owners who will sign.
+> Your name will be printed on the affidavit. Next, you can add other people who will sign.
 
 For additional owners:
 
-> Add each owner who will sign this affidavit.
+> Add the name of another person who will sign this affidavit.
 
 The download screen says:
 
-> Sign the affidavit in front of a notary.
+> Each person signing the affidavit must sign in front of a notary.
 
 The printable instructions say:
 
@@ -33,6 +33,8 @@ It generates one signature line per entered owner and one shared notarial certif
 > Signed and sworn to (or affirmed) before me on __________________ (date) by [all entered owners].
 
 Bracketed names above are filled automatically. Signing state/county, date, signatures, notary stamp, and commission expiration remain blank. Signing venue is separate from property county. Added owners supply names without separate ownership/occupancy facts; the declarations about status, homestead occupancy, and the redemption election use the collective “Owner.” No signatures are collected online.
+
+**December 2 local wording update:** Name-entry help now explains that the form labels the listed people "Owner," describes them as owner(s) or mortgagor(s), prints each name above a signature line and in the notarial statement, and asks users to seek help if unsure who should sign or whether the statements apply. The download screen and printable instructions ask proposed signers to review the names and statements. This does not decide the required signers, add individual eligibility checks, or change the affidavit or shared certificate.
 
 ## Decisions requested
 
@@ -66,4 +68,4 @@ Please return a decision table for these examples: required signers/facts, permi
 
 ## Current implementation references
 
-[Owner-name screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L76), [download screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L472), [affidavit template](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx), and [printable instructions](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx).
+[Owner-name screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L81), [download screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L512), [affidavit template](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx), and [printable instructions](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx).

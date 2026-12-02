@@ -92,10 +92,16 @@ question: |
   % endif
 subquestion: |
   % if i == 0:
-  You will sign this affidavit as an owner. Next, you can add any other owners who will sign.
+  Your name will be printed on the affidavit. Next, you can add other people who will sign.
   % else:
-  Add each owner who will sign this affidavit.
+  Add the name of another person who will sign this affidavit.
   % endif
+
+  The affidavit calls the people listed "Owner" and describes them as owner(s) or
+  mortgagor(s). Each listed person gets a signature line and is named in the
+  notary statement. Review the affidavit's statements with each proposed signer.
+  If you are unsure who should sign or whether the statements apply to them,
+  ask a lawyer or [foreclosure counselor](https://www.hocmn.org/) before adding names.
 fields:
 - code: owner[i].name_fields()
 ---
@@ -207,16 +213,21 @@ continue button field: postponement_intro
 question: |
   Postpone a Minnesota foreclosure sale
 subquestion: |
-  This interview prepares an affidavit to postpone the sale of a home you own and live in.
-  You will sign it in front of a notary, then record and deliver it yourself.
+  This interview asks about your property and foreclosure. If it can prepare an
+  affidavit from your answers, you can download it with instructions.
+  You still need to attach your notice, sign in front of a notary, record the
+  affidavit, file a recorded copy with the sheriff, and deliver a recorded copy
+  to the foreclosure attorney.
 
   Have these papers ready:
 
-  * Your current sale notice
+  * Your current Notice of Mortgage Foreclosure Sale or later Postponement Notice
   * The notice of pendency (also called a lis pendens)
 
   **If you postpone the sale, you will have only 5 weeks after the sale to redeem your home.**
-  To redeem means to pay the full amount owed after the sale so you can keep your home.
+  After the foreclosure sale, there is a limited time when you can keep your home
+  by paying the amount required to redeem it. Ask a foreclosure counselor or
+  lawyer to explain that amount and your options.
 
   Talk with a [foreclosure counselor](https://www.hocmn.org/) first.
 
@@ -234,6 +245,9 @@ fields:
   datatype: yesnoradio
 - Does the property have 4 or fewer homes or apartments?: dwelling_limit
   datatype: yesnoradio
+  help: |
+    The affidavit calls these "dwelling units." If you are unsure how many units
+    to count, ask a lawyer or foreclosure counselor before answering.
 - Do you own the property or did you sign the mortgage?: living_owner
   datatype: yesnoradio
   help: |
@@ -244,8 +258,8 @@ event: postponement_help
 question: |
   This interview cannot prepare your affidavit
 subquestion: |
-  This affidavit is only for an owner who lives in a homestead property with 4 or fewer homes.
-  Your answers show:
+  Based on the answers below, this interview cannot prepare your affidavit.
+  Review your answers and ask for help if you are unsure:
 
   % if not qualifies_homestead:
   * The property is not your homestead for property taxes.
@@ -257,7 +271,7 @@ subquestion: |
   * The property has more than 4 homes or apartments.
   % endif
   % if not living_owner:
-  * You are not an owner, or you are acting for an owner who died or for an estate.
+  * You answered No to owning the property or signing the mortgage, or you are acting for an owner who died or for an estate.
   % endif
 
   You may still have options. Contact a [foreclosure counselor](https://www.hocmn.org/) or find
@@ -271,6 +285,9 @@ question: |
 subquestion: |
   The county stamps a recording date on the **notice of pendency** (also called a **lis pendens**).
   This is not the sale date or the date the notice was in the newspaper.
+
+  **Example only:** If the notice is dated May 1 but the county's recording stamp
+  says May 4, enter May 4. Use the dates on your own document.
 fields:
 - I do not know the recording date: recording_date_unknown
   datatype: yesno
@@ -332,6 +349,9 @@ question: |
 subquestion: |
   Use the sale date on your Notice of Mortgage Foreclosure Sale. If you got a
   Postponement Notice later, use the date on that notice. You will attach this notice to your affidavit.
+
+  Enter the sale date scheduled in that notice, not the date you would like the
+  sale moved to. This date will be printed on your affidavit.
 fields:
 - Scheduled sale date: sale_date
   datatype: date
@@ -344,9 +364,9 @@ subquestion: |
   Your sale is on ${ sale_date.format() }. You must finish these steps at least
   **15 days before the sale**:
 
-  1. Record the signed affidavit with the county.
-  1. File a recorded copy with the sheriff.
-  1. Give a recorded copy to the foreclosure attorney.
+  1. Record the signed affidavit and attached notice with the recording offices where the mortgage was recorded.
+  1. File a recorded copy with the sheriff conducting the sale.
+  1. Deliver a recorded copy to the attorney foreclosing the mortgage.
 
   The legal cutoff is **${ filing_cutoff.format() }**, 15 calendar days before the sale.
   % if filing_business_day != filing_cutoff:
@@ -365,6 +385,9 @@ subquestion: |
   This interview cannot tell you if a late affidavit will work.
 
   Contact a [foreclosure counselor](https://www.hocmn.org/) or a lawyer now.
+
+  If you entered the sale date incorrectly, use **Edit sale date** to correct it
+  using your current notice. Editing this answer does not reschedule your sale.
 
   ${ action_button_html(url_action('sale_date'), label='Edit sale date') }
 ---
@@ -393,13 +416,22 @@ id: shorter redemption period
 question: |
   Do you want to postpone the sale and have a shorter time to redeem?
 subquestion: |
-  Your sale notice says how long your redemption period is.
+  The affidavit uses your **original redemption period**, before the five-week
+  reduction, to describe the postponement length. You do not choose between
+  five and eleven months.
 
-  * If your redemption period is **6 months**, the sale is postponed **5 months**.
-  * If your redemption period is **12 months**, the sale is postponed **11 months**.
+  **Examples of the affidavit's exchange:**
+
+  * If your original redemption period is **6 months**, the sale is postponed **5 months**.
+  * If your original redemption period is **12 months**, the sale is postponed **11 months**.
 
   In exchange, you will have only **5 weeks** after the sale to redeem your home.
-  If you are not sure how this affects you, ask a [foreclosure counselor](https://www.hocmn.org/).
+  Confirm the postponed sale date; these examples do not give you a new sale date.
+
+  Before you agree, make sure you know the original period. If you cannot find it,
+  your papers disagree, or you are unsure what this choice means, ask a
+  [foreclosure counselor](https://www.hocmn.org/) or lawyer before deciding.
+  Do not guess.
 fields:
 - Postpone the sale and shorten my redemption period to 5 weeks: accepts_shorter_redemption
   datatype: yesnoradio
@@ -421,6 +453,9 @@ fields:
 - County: county
   datatype: dropdown
   code: minnesota_counties
+  help: |
+    This county is printed in the affidavit's property description. The blank
+    state and county at the top are part of the signing section.
 ---
 id: foreclosure review
 event: review_foreclosure_sale_postponement
@@ -479,12 +514,18 @@ event: foreclosure_sale_postponement_download
 question: |
   Review and print your affidavit
 subquestion: |
-  Your affidavit and instructions are ready. **You still need to sign, record, and deliver the affidavit.**
+  Your affidavit and instructions are ready. **Downloading does not sign, record,
+  file, or deliver the affidavit.**
 
-  1. Read every page.
-  1. Sign the affidavit in front of a notary.
-  1. Attach your current sale notice.
-  1. Plan to finish recording and delivery by **${ filing_business_day.format() }**. Confirm office hours and allow time for delays.
+  1. Read every page and check the names, dates, and statements with each person who will sign.
+  1. Attach the current Notice of Mortgage Foreclosure Sale or Postponement Notice identified in your affidavit.
+  1. Each person signing the affidavit must sign in front of a notary.
+  1. Record the signed affidavit and attached notice with the recording offices where the mortgage was recorded.
+  1. File a recorded copy with the sheriff conducting the sale.
+  1. Deliver a recorded copy to the attorney foreclosing the mortgage. Confirm receipt and the postponed sale date, and keep proof of delivery.
+
+  Plan to finish recording, filing, and delivery by **${ filing_business_day.format() }**.
+  Read the printable instructions, confirm office hours, and allow time for delays.
 
   The legal cutoff is **${ filing_cutoff.format() }**, 15 calendar days before the sale.
 

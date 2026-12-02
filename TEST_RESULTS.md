@@ -1,5 +1,13 @@
 # Verification results
 
+## Interview and instruction wording alignment, December 2, 2026
+
+The local draft aligns the decision screens and printable instructions with the existing affidavit: original redemption period versus postponement length, review with proposed signers, notice/date entry, and the recording, sheriff-filing, and attorney-delivery sequence. The comparison and remaining legal questions are in [FORM_SOURCES.md](FORM_SOURCES.md). Counsel review requests quote the revised wording and retain their pending decisions.
+
+Local Docker checks passed **nine unit tests**, **four existing browser scenarios with 44 steps**, and **three temporary wording walkthrough scenarios with 22 steps**, including all lifecycle hooks. The existing scenarios cover one/two owners, late-date help, and sale-date edits with regenerated documents. Five actual screen screenshots and both rendered instruction pages were visually reviewed; the complete redemption explanation stays together. These were targeted checks, not a new full-suite qualification or usability/accessibility study.
+
+Parsed interview logic and fields remain unchanged after excluding question, subquestion, and help text. The sworn affidavit is byte-identical; instruction template variables are unchanged, and tested runtime resources match the working tree. Exported raw evidence was SHA-256 verified. See the [sanitized verification record](validation/wording-alignment-results-2026-12-02.json). Earlier stopped QA attempts are retained separately and are not counted as passes. Counsel approval, original-period verification/uncertainty handling, office acceptance, and client acceptance remain pending. Verification preceded publication of the branch; raw testing artifacts remain local in ignored `env/`. No deployment was performed.
+
 ## Browser and session isolation follow-up, December 2, 2026
 
 PR #10's [initial interview job](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/actions/runs/46753175824/job/143021519566) passed 33 scenarios but timed out in the next scenario's `Before` hook at 90 seconds. Its debug log shows that unfinished hook later writing into the following scenario's state. The pinned ALKiln code reuses Chromium and closes old tabs during the next setup; the logs do not identify the exact browser command that stalled.
