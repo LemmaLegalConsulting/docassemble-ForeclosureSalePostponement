@@ -1,6 +1,6 @@
 # Minnesota foreclosure sale postponement deadline and delivery review
 
-For Minnesota counsel and client review | November 30, 2026
+For Minnesota counsel and client review | Updated December 2, 2026
 
 [All review requests](README.md)
 
@@ -23,6 +23,8 @@ The late-help screen states:
 The printable instructions state:
 
 > At least 15 days before the scheduled sale, file a recorded copy with the sheriff conducting the sale and deliver a recorded copy to the attorney foreclosing the mortgage. The affidavit must also be recorded by that cutoff. Confirm receipt and the postponed sale date. Keep proof of delivery.
+
+**December 2 local wording update:** The introduction, deadline checklist, and download screen now name recording, sheriff filing, and attorney delivery consistently with the printable instructions. The sale-date screen distinguishes the date in the current notice from a desired postponed date; late-help text explains that editing an answer does not reschedule the sale. A labeled recording-stamp example distinguishes the notice's date from the county recording date. Calculations, cutoff/help routing, the quoted legal-cutoff assertions, and the no-extension sentence remain unchanged and unapproved pending the decisions below.
 
 ## Decisions requested
 
@@ -57,4 +59,4 @@ Please return a four-row table for execution, recording, sheriff filing, and att
 
 ## Current implementation references
 
-[Cutoff and late-help screens](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L334), [Download screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L472), [Printable instructions](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx).
+[Cutoff and late-help screens](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L359), [Download screen](../../docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml#L512), [Printable instructions](../../docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx).

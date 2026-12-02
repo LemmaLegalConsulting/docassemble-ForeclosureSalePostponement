@@ -17,6 +17,20 @@ The replacement `foreclosure_sale_postponement.docx` is a **Lemma adaptation of 
 
 The old automated PDF remains under `reference/legacy/` for comparison and is no longer an output template.
 
+## Local wording alignment — December 2, 2026
+
+Compared the interview with both actual DOCX templates and checked the official [section 580.07](https://www.revisor.mn.gov/statutes/cite/580.07) and [section 580.23](https://www.revisor.mn.gov/statutes/cite/580.23). This is an editorial alignment pass, not counsel approval. The statutory affidavit and its shared certificate remain unchanged.
+
+| Finding | Local correction | Decision still open |
+| --- | --- | --- |
+| Intro/download summaries omitted sheriff filing or described attorney delivery vaguely | Show recording, sheriff filing, and attorney delivery of recorded copies in the same sequence as the instructions; include notice attachment, receipt, and sale-date confirmation | Counsel's counting/completion rules and office-specific methods |
+| Help narrowed a No ownership/mortgage answer to not being an owner; name-entry text implied a status the form has not separately verified | Describe the actual answer, explain the form's collective Owner label, signature lines, and printed notarial names, and ask users to seek help about proposed signers | Legal eligibility, required signers, individual sworn facts, and separate appearances |
+| Redemption text could suggest the notice always establishes the period or that users select the postponement length | Explain original versus shortened redemption periods, retain the form's two examples, and ask users to get help with unknown/conflicting information; include the same explanation in printable instructions | Evidence needed to establish the original category, exceptional periods, and an approved unsure route; no new category field or validation is implemented |
+| The introduction's full-amount-owed phrase could be mistaken for a payment calculation | Use a limited-period explanation referring to the amount required to redeem, with counseling/legal help | Counsel approval of the definition and required payment explanation; no redemption-amount calculation is provided |
+| Notice recording, current sale, desired postponement, and signing/property county could be confused | Add a labeled recording-stamp example, date-entry help, an explanation that editing an answer does not reschedule the sale, and property-county help | Proceeding-date applicability and confirmation of the actual postponed sale date |
+
+Cutoff arithmetic, calendar rules, eligibility gates, required answer types, and the five-week election are retained. The no-extension and last-day-was assertions below remain unresolved; matching wording across documents does not validate those legal conclusions. Current local excerpts and the remaining decisions are in the [counsel requests](docs/counsel-review/README.md).
+
 ## Decisions still requiring substantive review
 
 Chapter 51 applies according to the recording date of the notice of pendency or lis pendens (effective the day after enactment), not merely the sale date. Counsel must approve older-proceeding treatment and the application of the combined amendments to exceptional cases.

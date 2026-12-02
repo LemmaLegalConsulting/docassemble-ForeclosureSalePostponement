@@ -69,7 +69,7 @@ class FilingDates(unittest.TestCase):
     def test_printable_instructions_show_both_dates(self):
         result = self.dates("2026-07-20")
         text = render(ROOT / "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx", result)
-        self.assertIn("Plan to finish recording and delivery by: July 2, 2026", text)
+        self.assertIn("Plan to finish recording, filing, and delivery by: July 2, 2026", text)
         self.assertIn("15 days before the sale: July 5, 2026", text)
         self.assertIn("Weekends and holidays do not extend the legal cutoff", text)
 

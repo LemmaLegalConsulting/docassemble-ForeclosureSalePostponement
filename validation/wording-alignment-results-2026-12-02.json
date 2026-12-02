@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "scope": "Local editorial alignment of interview and printable instructions; no legal approval or deployment",
+  "protected_content": {
+    "interview_logic_and_fields_unchanged": true,
+    "affidavit_bytes_unchanged": true,
+    "instruction_template_variables_unchanged": true,
+    "runtime_resources_match_working_tree": true,
+    "question_sha256": "b873846c75da44e54b98d485ebc4260c53ab231e12628c524174723badd01e61",
+    "instructions_sha256": "79443c896c60b431eb7fb2d77112d2a2dc896ded7989235434342b84a339883e",
+    "affidavit_sha256": "2fdf314937df282132a69dbca57d8c0a0323bb5ded99ffd6fe1c69cfaad059e1"
+  },
+  "unit_tests": {
+    "passed": 9,
+    "report": "env/wording-alignment/2026-12-02/unit-tests-final.txt"
+  },
+  "browser_runs": [
+    {
+      "name": "wording-smoke-final",
+      "scenarios": 4,
+      "visible_steps": 44,
+      "lifecycle_hooks": 16,
+      "all_passed": true,
+      "all_exported_artifact_hashes_verified": true,
+      "tags": "@foreclosure_one_owner or @foreclosure_two_owners or @too_late or @sale_document_edit",
+      "metadata_sha256": "28d025734b4c97b900f2fc7da031e3954c2f20cd61059e6ef96c8c9d8e552f1d"
+    },
+    {
+      "name": "wording-screens-final",
+      "scenarios": 3,
+      "visible_steps": 22,
+      "lifecycle_hooks": 12,
+      "all_passed": true,
+      "all_exported_artifact_hashes_verified": true,
+      "tags": "@wording_walkthrough",
+      "metadata_sha256": "b7492ceadd3c267a2755f06edafc6929c5a233bc4e229b87ccb334c2e6f1245d"
+    }
+  ],
+  "visual_review": {
+    "instruction_pages": 2,
+    "screen_screenshots": 5,
+    "redemption_explanation_kept_together": true,
+    "limits": "Synthetic cases at the tested viewport; not comprehensive accessibility or user acceptance. Local debug header and shared-theme icon rendering remain outside this wording check."
+  },
+  "reproduction": {
+    "raw_directory": "env/wording-alignment/2026-12-02/",
+    "local_runner": "run_local.py",
+    "comparison_helper": "verify_and_fill.py",
+    "temporary_walkthrough": "wording_walkthrough.feature",
+    "runtime": "Cached qualified local Docker server/browser images; current interview and instructions copied before testing; existing test harness; Linux-volume report exports",
+    "server_image": "foreclosure-server-64a6b59c",
+    "browser_image": "foreclosure-browser-64a6b59c",
+    "timezone": "America/Chicago"
+  },
+  "not_accepted": [
+    "wording-smoke: stopped to correct instruction pagination",
+    "wording-screens: stopped; temporary story fixture omitted owner.target_number, corrected before final run"
+  ],
+  "limitations": [
+    "Targeted regression only; full suite not repeated for editorial changes",
+    "Counsel must approve deadline/counting and delivery, original redemption category verification and uncertainty handling, eligibility/signer facts, and execution arrangements",
+    "Recording-office confirmation, representative-case user acceptance, accessibility and client acceptance remain pending",
+    "Affidavit sworn content, interview logic, date calculations, field definitions and election unchanged",
+    "Verification preceded branch publication; raw artifacts remain local and no deployment was performed"
+  ]
+}
