@@ -1,6 +1,6 @@
 # Foreclosure Sale Postponement: prioritized review
 
-Updated 2026-11-30 after merging the counsel review set in PR #8. `[x]` means the specific step is complete; `[ ]` means evidence or work is still required. Preparation, review, implementation, and verification are tracked separately. Preparing a request or passing software tests does not establish legal approval, office acceptance, or release readiness.
+Updated 2026-12-01 after the local edit/resume qualification. The counsel review set is merged in PR #8. `[x]` means the specific step is complete; `[ ]` means evidence or work is still required. Preparation, review, implementation, and verification are tracked separately. Preparing a request or passing software tests does not establish legal approval, office acceptance, or release readiness.
 
 See [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence, [TEST_SCENARIOS.md](TEST_SCENARIOS.md) for coverage, and [FORM_SOURCES.md](FORM_SOURCES.md) for substantive questions. Automated passes do not establish legal acceptance or LHI parity.
 
@@ -9,6 +9,8 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence, [TEST_SCENARIOS.m
 - [x] Replace the obsolete output PDF with a labeled 2026 statutory DOCX adaptation and separate printable instructions. Template labels are inventoried. Approval of the adaptation remains open below.
 - [x] Implement the current supported-route gates and help screens for property/owner eligibility, proceeding date, prior owner postponement, publication, and the redemption election.
 - [x] Provide recording-date help and recompute planning dates after sale-date edits. Broader help recovery and legal counting approval remain open below.
+- [x] Verify repeated corrections from deadline help, saved-session recovery, 14/15/16-day correction boundaries, and updated documents in local Docker (December 1: 7 scenarios, 91 steps). The reported loop was not reproduced; its original date/site are unknown. See [TEST_RESULTS.md](TEST_RESULTS.md). Legal counting approval remains open.
+- [x] Isolate each independent browser test in a fresh Chromium process and Docassemble session; bound cleanup and verify API access before setup. Local Docker passed the full 34 scenarios / 354 steps with 34 unique sessions and 34 browsers closed (December 2). See [TEST_RESULTS.md](TEST_RESULTS.md).
 - [x] Remove purported electronic-notary collection and preserve manual execution fields. Require an explicit choice about the five-week redemption tradeoff.
 - [x] Link the matching LawHelpMN resource in metadata, the introduction, downloads, and instructions, and include the shared branding theme.
 - [x] Fix dependencies and affidavit formatting in [PR #5](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/5), restore end-to-end tests in [PR #3](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/3), and fix interrupted-test reruns in [PR #6](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/6). Verification details and limitations are in [TEST_RESULTS.md](TEST_RESULTS.md).
@@ -18,7 +20,7 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for execution evidence, [TEST_SCENARIOS.m
 
 | Work | Who acts next | Dependency |
 | --- | --- | --- |
-| Finish technical edit/resume cases and investigate dependency warnings | Development | Can start now; see area 7 |
+| Resolve the remaining server dependency conflicts | Development | Compatibility remains open; edit/resume coverage is recorded in area 7 |
 | Prepare a client-facing affidavit/applicability supplement and complete sample packets | Development | Can start now; see area 1 |
 | Prepare office questions and usability/accessibility review scripts | Development | Can start now; see areas 4 and 5 |
 | Route the [three counsel requests](docs/counsel-review/README.md) and identify reviewers | Client/project lead | Requests are ready; delivery to reviewers and assignments are not recorded |
@@ -80,10 +82,12 @@ All seven areas remain open overall. The completed steps below show progress wit
 
 - [x] **Preparation — Development:** Establish the baseline scenarios and execution evidence in [TEST_SCENARIOS.md](TEST_SCENARIOS.md) and [TEST_RESULTS.md](TEST_RESULTS.md); identify remaining coverage below.
 - [x] **Verification — Development, baseline only:** Pass the documented baseline checks. See [TEST_RESULTS.md](TEST_RESULTS.md) for coverage, evidence, and limitations.
-- [ ] **Preparation — Development; can start now:** Define independent expected outcomes for owner, county, proceeding-date, publication, and election edits; saved interviews and previously downloaded forms; next-day resume across Minnesota midnight; and additional help recovery. Separate technical expectations from legal outcomes that await review.
-- [ ] **Review — Development now; counsel/offices for dependent cases:** Review coverage and dependency-metadata warnings. Obtain approved legal/operational expected outcomes for complete packets and recording/delivery procedures before marking those cases accepted.
-- [ ] **Implementation — Development; technical work can start now:** Add missing regression scenarios and fix demonstrated stale-answer, resume, or document-generation defects. Document a compatible dependency set or the evidence-based disposition of known server dependency-metadata warnings.
-- [ ] **Verification — Development:** Run the added cases and baseline checks, inspect generated documents, and record results and limitations in TEST_RESULTS.md. Legal and office acceptance still require their own evidence.
+- [x] **Preparation — Development:** Define technical outcomes for owner/county/proceeding-date/publication/election edits, help recovery, completed and partial saved sessions, regenerated PDFs, and old downloads. Document the scenarios in [TEST_SCENARIOS.md](TEST_SCENARIOS.md), including controlled Minnesota midnight cases in CST and CDT.
+- [x] **Review — Development, technical scope:** Review expected outcomes independently of the implementation, distinguish signature-label lines from headings and affidavit output from printable instructions, and inventory the current dependency conflicts. Legal/operational outcomes remain subject to the reviews in areas 1–6.
+- [x] **Implementation — Development:** Add browser and controlled-clock coverage, preserve the one-owner minimum during review and resume, and prepare a separate CI job for midnight cases. Reduce test-server worker concurrency after an out-of-memory failure. Restrict installed packages to the application namespace and check the built distribution so test/local tooling stays out of the application package.
+- [x] **Verification — Development, scoped local qualification:** Pass all 30 ordinary scenarios (298 steps) in four independent feature processes, both controlled-midnight scenarios (28 steps), all six unit tests, static checks, and installed-package checks in local Docker. Inspect four rendered pages and retain hash-verified artifacts. See [TEST_RESULTS.md](TEST_RESULTS.md) and the [sanitized verification record](validation/edit-resume-results-2026-12-01.json). This qualifies the stated cases; it is not legal/office acceptance or proof that the default Windows monolithic runner is reliable.
+- [ ] **Review and implementation — Development; remaining compatibility work:** Resolve or obtain an explicit supported-runtime disposition for the four `pip check` conflicts: Docassemble base/webapp 1.10.7 pin older certifi and Pillow versions than the tested installation. Passing application tests does not establish a compatible dependency set; do not undo the certificate-security requirement merely to silence the report.
+- [ ] **P2 local-runner follow-up — Development:** Automate Linux-volume report storage and interrupted-export recovery for Windows Docker Desktop. Per-scenario browser/session isolation is now implemented and a complete 34-scenario run passed in one Cucumber process with Linux-volume reports. The live Windows shared-folder mode remains unqualified after earlier `ENOMEM` reporting failures. New GitHub checks are evaluated separately; this is distinct from interview and legal acceptance.
 
 ## Closure rule
 

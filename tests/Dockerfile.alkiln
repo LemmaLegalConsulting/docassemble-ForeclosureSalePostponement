@@ -10,4 +10,5 @@ ENV ALKILN_PATH=/opt/alkiln/node_modules/@suffolklitlab/alkiln \
     TZ=America/Chicago
 WORKDIR /workspace
 COPY . .
+RUN node --test tests/browser_cleanup.test.cjs
 CMD ["python3", "tests/run_alkiln_ci.py"]

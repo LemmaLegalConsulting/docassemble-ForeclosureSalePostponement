@@ -35,6 +35,11 @@ objects:
 - owner: ALPeopleList.using(there_are_any=True, complete_attribute="complete")
 - drafter: ALPeopleList.using(target_number=1)
 ---
+initial: true
+code: |
+  # Enforce the existing one-owner minimum in new and resumed owner tables.
+  owner.minimum_number = 1
+---
 mandatory: true
 code: |
   al_intro_screen

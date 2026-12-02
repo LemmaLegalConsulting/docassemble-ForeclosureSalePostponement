@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-01",
+  "work_started": "2026-11-30",
+  "base_commit": "595ee928dd61508e428b9a3b62530502bb4fe148",
+  "working_tree_changes": true,
+  "runtime": {
+    "docassemble.base": "1.10.7",
+    "docassemble.webapp": "1.10.7",
+    "docassemble.AssemblyLine": "4.9.0",
+    "docassemble.ALToolbox": "0.19.2",
+    "docassemble.LawHelpMNBranding": "0.0.2",
+    "holidays": "0.109",
+    "certifi": "2026.11.20",
+    "Pillow": "13.0.0",
+    "assemblyline_commit": "fdc7c6e9355e7433e9acb8521a6e3202dc39759e",
+    "timezone": "America/Chicago",
+    "alkiln": "5.17.1"
+  },
+  "suites": [
+    {
+      "suite": "full-suite",
+      "exit_code": 0,
+      "scenario_count": 30,
+      "passed_steps": 298,
+      "hidden_lifecycle_hooks": 60,
+      "scenarios": [
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 53,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 54,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 55,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 56,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 57,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "Correct a disqualifying edit without losing completed answers",
+          "line": 58,
+          "tags": [
+            "@edit_resume",
+            "@gate_recovery"
+          ],
+          "passed_steps": 15,
+          "status": "passed"
+        },
+        {
+          "name": "County edits regenerate output without rewriting a downloaded copy",
+          "line": 61,
+          "tags": [
+            "@edit_resume",
+            "@county_document_edit"
+          ],
+          "passed_steps": 14,
+          "status": "passed"
+        },
+        {
+          "name": "Owner name edits regenerate the affidavit and execution block",
+          "line": 77,
+          "tags": [
+            "@edit_resume",
+            "@owner_document_edit"
+          ],
+          "passed_steps": 16,
+          "status": "passed"
+        },
+        {
+          "name": "Adding and removing an owner updates names and signature lines",
+          "line": 96,
+          "tags": [
+            "@edit_resume",
+            "@owner_list_edit"
+          ],
+          "passed_steps": 24,
+          "status": "passed"
+        },
+        {
+          "name": "Keep at least one owner when reviewing the affidavit",
+          "line": 123,
+          "tags": [
+            "@edit_resume",
+            "@last_owner_guard"
+          ],
+          "passed_steps": 6,
+          "status": "passed"
+        },
+        {
+          "name": "Sale-date edits refresh the affidavit and printable deadline instructions",
+          "line": 129,
+          "tags": [
+            "@edit_resume",
+            "@sale_document_edit"
+          ],
+          "passed_steps": 23,
+          "status": "passed"
+        },
+        {
+          "name": "Reopen a completed session and regenerate edited documents",
+          "line": 156,
+          "tags": [
+            "@edit_resume",
+            "@persisted_resume"
+          ],
+          "passed_steps": 16,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa prepares an affidavit with time to file",
+          "line": 5,
+          "tags": [
+            "@e2e"
+          ],
+          "passed_steps": 8,
+          "status": "passed"
+        },
+        {
+          "name": "Reopen recording-date help and finish after finding the date",
+          "line": 3,
+          "tags": [
+            "@edit_resume",
+            "@partial_resume"
+          ],
+          "passed_steps": 12,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa prepares an affidavit with time to file",
+          "line": 4,
+          "tags": [
+            "@foreclosure_one_owner"
+          ],
+          "passed_steps": 8,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa and Luis both sign",
+          "line": 37,
+          "tags": [
+            "@foreclosure_two_owners"
+          ],
+          "passed_steps": 9,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa acts exactly 15 days before sale",
+          "line": 73,
+          "tags": [
+            "@cutoff_today"
+          ],
+          "passed_steps": 8,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa has only 14 days before sale",
+          "line": 106,
+          "tags": [
+            "@too_late"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Elena has an April 21 proceeding",
+          "line": 135,
+          "tags": [
+            "@old_proceeding"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Elena has an April 22 proceeding",
+          "line": 164,
+          "tags": [
+            "@effective_date"
+          ],
+          "passed_steps": 8,
+          "status": "passed"
+        },
+        {
+          "name": "Kai asks about an investment property",
+          "line": 197,
+          "tags": [
+            "@not_homestead"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Kai does not occupy the property",
+          "line": 226,
+          "tags": [
+            "@not_occupied"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Kai owns a five-unit building",
+          "line": 255,
+          "tags": [
+            "@five_units"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Nia is acting for a deceased parent",
+          "line": 284,
+          "tags": [
+            "@deceased_owner"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Morgan already used owner postponement",
+          "line": 313,
+          "tags": [
+            "@already_postponed"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Avery has no published notice yet",
+          "line": 342,
+          "tags": [
+            "@unpublished"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Jordan declines the five-week tradeoff",
+          "line": 371,
+          "tags": [
+            "@declines_redemption"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa corrects the sale date to within 14 days",
+          "line": 401,
+          "tags": [
+            "@sale_date_review"
+          ],
+          "passed_steps": 9,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa enters a future recording date",
+          "line": 438,
+          "tags": [
+            "@future_recording_date"
+          ],
+          "passed_steps": 7,
+          "status": "passed"
+        },
+        {
+          "name": "Rosa does not know the recording date",
+          "line": 470,
+          "tags": [
+            "@unknown_recording_date"
+          ],
+          "passed_steps": 4,
+          "status": "passed"
+        }
+      ],
+      "artifact_storage": "docker-linux-volume",
+      "artifact_copy_sha256_verified": true,
+      "feature_processes": 4,
+      "hook_timeout_seconds": 90,
+      "test_server_worker_pool": "image-default",
+      "source_sha256": {
+        "docassemble/ForeclosureSalePostponement/data/sources/edit_resume.feature": "191cc2df4e601a6f1a63a347997674ab187ce6935aacca6500d786467c3c0c60",
+        "docassemble/ForeclosureSalePostponement/data/sources/partial_resume.feature": "6e3da285c445b7c43290f822595b60f83ed515b993da22dcffebfddf632c6c0d",
+        "tests/check_distribution.py": "ea8637b85487e4e7ffcfc8f892151c316d9d617687c91b9c02d3ea017707164b",
+        "tests/edit_resume_steps.cjs": "4b7984e69a52d008df72eeb80b7f03850b0a94f4eda77bf32c30189e8c47c944",
+        "tests/fixtures/clock_resume.yml": "da50ae3e90a14ef50be8515c11f286cd6bfe1adc50a4c2633b87a9ee57fd5aa6",
+        "tests/fixtures/foreclosure_test_clock.py": "02ee38f524cc2e8688bf2bb8b9a143febbb8bd2901cfc7e7df20dbe5f218f058",
+        "tests/fixtures/midnight_resume.feature": "8a8b87494d56c5956b0193c9bb6046ed00f0d1a24ed15fc911a2f3cbb0aac1fb",
+        "tests/install_clock_fixture.py": "33b59ecc820cc7d831d55f197e2f9a7246d781a82940da339a1cf07b623b0861",
+        ".github/workflows/alkiln.yml": "d5f7a7eeb2148ce28c12361a3fca3178e08a3865b251d0cb1199d2bd7c364cc2",
+        "docassemble/ForeclosureSalePostponement/__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+        "docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml": "59eb28aad4b2858d65428ed9977f44e78d743b46fd3cd10a28454b81c9db95ed",
+        "docassemble/ForeclosureSalePostponement/data/sources/2026-chapter-51.html": "bf964ef267096ef449b65f5b59ce55eb3805f97a78a9475c9931e1c3474c0f8e",
+        "docassemble/ForeclosureSalePostponement/data/sources/README.md": "caa1534f695c9928fbcc168a0fa9bcdf4f60069f71614e89a3a37b7334b47492",
+        "docassemble/ForeclosureSalePostponement/data/sources/end_to_end.feature": "b4fabc6e05d67d0c25e76066538f84e4c4ed7ed9e7f5ed62273a7c48deb49858",
+        "docassemble/ForeclosureSalePostponement/data/sources/lawhelpmn-september-2026-affidavit.pdf": "e00cb596e51648b9f8a6ade40070f0388d98964f6efdc2584de71b9e35a2910f",
+        "docassemble/ForeclosureSalePostponement/data/sources/scenarios.feature": "63273e31d5d33e9a7a568fb7c023394f992e200cc5fa6c129fee3f7e254bf8cd",
+        "docassemble/ForeclosureSalePostponement/data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+        "docassemble/ForeclosureSalePostponement/data/static/README.md": "efc49cab70460eccaaa163024bb6c81070bdf414ac18411449a417c4274bb878",
+        "docassemble/ForeclosureSalePostponement/data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad",
+        "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx": "2fdf314937df282132a69dbca57d8c0a0323bb5ded99ffd6fe1c69cfaad059e1",
+        "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx": "ea9d4c1502a65537c4262785377262713c32d0c9137362e3c65ba6215feb1563",
+        "docassemble/__init__.py": "07db1e5dbe73602d517aefe4d21fce8a45de2666dc5b7c37c0b20fcae97ca54a",
+        "pyproject.toml": "bfedff4d44e4eef762d4b0c73c533532aebf1c326d79a713502d110ba7c4260e",
+        "requirements-dev.txt": "7b0baaef2ce43fee26ccbb137c1f4a9a1a1521e85d6b0914e8cceb1edc4c97b5",
+        "setup.py": "a7ea41d6e2bf2f40e85a32e3c762df966b776924154aadd64174d84cc474d090",
+        "tests/Dockerfile.alkiln": "81bdaea189ed4711702ceb28c2ef859dd8e3b34d7f0cf1fdc43b3b3727d30474",
+        "tests/Dockerfile.docassemble": "22280e170dd15b21adff6f96f4a408272ec1ac9d2cb37dab463d6716b18bdc5d",
+        "tests/cucumber.cjs": "04314216ad2bb4973bba9a1efc2e3e91bc3ad3f93e6820f3c9b0393ba86899a0",
+        "tests/run_alkiln.py": "276c010265a553cbcfc8058d5b4eae6b0257d03de7dbe897f9029866dad2f968",
+        "tests/run_alkiln_ci.py": "18d5f4b3ae814f097948c64a7e9948f23df68ddb2fc5b31158e597448f460929",
+        "tests/run_docker_e2e.py": "526c15514f488f761657a814deab45fc152cb7939f4b81c97a563361b8ce2a80",
+        "tests/steps.cjs": "0343558778a40d96fd1594dee4aabffa0c73eabccc747e17617c9796a7badbe8",
+        "tests/test_deadlines.py": "6a0491b9c0031b4e653b7097f80882f36207611e05808127df1aa19c723a398f",
+        "tests/test_templates.py": "d0f010733c9aad00382a973e4c2ad07fbd663e9b277742cba7c3168a6cc13917"
+      },
+      "report_sha256": "ec236a648eb4ff8ef04b642cf6ea32a3d568fe44e7da8334b01a940683225a8a",
+      "metadata_sha256": "82210b151faef6e7eaa6f4c01e6e51f19541c63e84f2f690211bb14fab4d37b9"
+    },
+    {
+      "suite": "clock-suite",
+      "exit_code": 0,
+      "scenario_count": 2,
+      "passed_steps": 28,
+      "hidden_lifecycle_hooks": 4,
+      "scenarios": [
+        {
+          "name": "Resume after the last filing day in the same saved session",
+          "line": 46,
+          "tags": [
+            "@server_clock"
+          ],
+          "passed_steps": 14,
+          "status": "passed"
+        },
+        {
+          "name": "Resume after the last filing day in the same saved session",
+          "line": 47,
+          "tags": [
+            "@server_clock"
+          ],
+          "passed_steps": 14,
+          "status": "passed"
+        }
+      ],
+      "artifact_storage": "docker-linux-volume",
+      "artifact_copy_sha256_verified": true,
+      "feature_processes": 1,
+      "hook_timeout_seconds": 90,
+      "test_server_worker_pool": "solo",
+      "source_sha256": {
+        "docassemble/ForeclosureSalePostponement/data/sources/edit_resume.feature": "191cc2df4e601a6f1a63a347997674ab187ce6935aacca6500d786467c3c0c60",
+        "docassemble/ForeclosureSalePostponement/data/sources/partial_resume.feature": "6e3da285c445b7c43290f822595b60f83ed515b993da22dcffebfddf632c6c0d",
+        "tests/check_distribution.py": "ea8637b85487e4e7ffcfc8f892151c316d9d617687c91b9c02d3ea017707164b",
+        "tests/edit_resume_steps.cjs": "4b7984e69a52d008df72eeb80b7f03850b0a94f4eda77bf32c30189e8c47c944",
+        "tests/fixtures/clock_resume.yml": "da50ae3e90a14ef50be8515c11f286cd6bfe1adc50a4c2633b87a9ee57fd5aa6",
+        "tests/fixtures/foreclosure_test_clock.py": "02ee38f524cc2e8688bf2bb8b9a143febbb8bd2901cfc7e7df20dbe5f218f058",
+        "tests/fixtures/midnight_resume.feature": "8a8b87494d56c5956b0193c9bb6046ed00f0d1a24ed15fc911a2f3cbb0aac1fb",
+        "tests/install_clock_fixture.py": "33b59ecc820cc7d831d55f197e2f9a7246d781a82940da339a1cf07b623b0861",
+        ".github/workflows/alkiln.yml": "d5f7a7eeb2148ce28c12361a3fca3178e08a3865b251d0cb1199d2bd7c364cc2",
+        "docassemble/ForeclosureSalePostponement/__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+        "docassemble/ForeclosureSalePostponement/data/questions/foreclosure_sale_postponement.yml": "59eb28aad4b2858d65428ed9977f44e78d743b46fd3cd10a28454b81c9db95ed",
+        "docassemble/ForeclosureSalePostponement/data/sources/2026-chapter-51.html": "bf964ef267096ef449b65f5b59ce55eb3805f97a78a9475c9931e1c3474c0f8e",
+        "docassemble/ForeclosureSalePostponement/data/sources/README.md": "caa1534f695c9928fbcc168a0fa9bcdf4f60069f71614e89a3a37b7334b47492",
+        "docassemble/ForeclosureSalePostponement/data/sources/end_to_end.feature": "b4fabc6e05d67d0c25e76066538f84e4c4ed7ed9e7f5ed62273a7c48deb49858",
+        "docassemble/ForeclosureSalePostponement/data/sources/lawhelpmn-september-2026-affidavit.pdf": "e00cb596e51648b9f8a6ade40070f0388d98964f6efdc2584de71b9e35a2910f",
+        "docassemble/ForeclosureSalePostponement/data/sources/scenarios.feature": "63273e31d5d33e9a7a568fb7c023394f992e200cc5fa6c129fee3f7e254bf8cd",
+        "docassemble/ForeclosureSalePostponement/data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+        "docassemble/ForeclosureSalePostponement/data/static/README.md": "efc49cab70460eccaaa163024bb6c81070bdf414ac18411449a417c4274bb878",
+        "docassemble/ForeclosureSalePostponement/data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad",
+        "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement.docx": "2fdf314937df282132a69dbca57d8c0a0323bb5ded99ffd6fe1c69cfaad059e1",
+        "docassemble/ForeclosureSalePostponement/data/templates/foreclosure_sale_postponement_next_steps.docx": "ea9d4c1502a65537c4262785377262713c32d0c9137362e3c65ba6215feb1563",
+        "docassemble/__init__.py": "07db1e5dbe73602d517aefe4d21fce8a45de2666dc5b7c37c0b20fcae97ca54a",
+        "pyproject.toml": "bfedff4d44e4eef762d4b0c73c533532aebf1c326d79a713502d110ba7c4260e",
+        "requirements-dev.txt": "7b0baaef2ce43fee26ccbb137c1f4a9a1a1521e85d6b0914e8cceb1edc4c97b5",
+        "setup.py": "a7ea41d6e2bf2f40e85a32e3c762df966b776924154aadd64174d84cc474d090",
+        "tests/Dockerfile.alkiln": "81bdaea189ed4711702ceb28c2ef859dd8e3b34d7f0cf1fdc43b3b3727d30474",
+        "tests/Dockerfile.docassemble": "22280e170dd15b21adff6f96f4a408272ec1ac9d2cb37dab463d6716b18bdc5d",
+        "tests/cucumber.cjs": "04314216ad2bb4973bba9a1efc2e3e91bc3ad3f93e6820f3c9b0393ba86899a0",
+        "tests/run_alkiln.py": "276c010265a553cbcfc8058d5b4eae6b0257d03de7dbe897f9029866dad2f968",
+        "tests/run_alkiln_ci.py": "18d5f4b3ae814f097948c64a7e9948f23df68ddb2fc5b31158e597448f460929",
+        "tests/run_docker_e2e.py": "526c15514f488f761657a814deab45fc152cb7939f4b81c97a563361b8ce2a80",
+        "tests/steps.cjs": "0343558778a40d96fd1594dee4aabffa0c73eabccc747e17617c9796a7badbe8",
+        "tests/test_deadlines.py": "6a0491b9c0031b4e653b7097f80882f36207611e05808127df1aa19c723a398f",
+        "tests/test_templates.py": "d0f010733c9aad00382a973e4c2ad07fbd663e9b277742cba7c3168a6cc13917"
+      },
+      "report_sha256": "49cbaa032a1e8d5d30c0b13ad98065d78636736dd8530f712fc75227ef815267",
+      "metadata_sha256": "de8835fc8052d16585d998248feeff83e3f0552a21b5463154d829fcacb64958"
+    }
+  ],
+  "unit_tests": {
+    "passed": 6,
+    "evidence": "env/edit-resume/2026-11-30/post-package-unit-tests-2026-12-01.txt"
+  },
+  "static_check": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 4,
+    "checker_version": "1.7.0",
+    "checker_commit": "5676a949ebca269325eb0d8bf0abad52eda4aa61"
+  },
+  "dependency_check": {
+    "exit_code": 1,
+    "conflicts": 4,
+    "status": "unresolved",
+    "evidence": "env/edit-resume/2026-11-30/dependency-check-2026-12-01.txt"
+  },
+  "limitations": [
+    "Controlled interview-date integration tests; host/browser/database clocks were not changed and no overnight endurance run was performed.",
+    "Current implemented eligibility/deadline routes are exercised; legal, recording-office, and user acceptance remain pending.",
+    "CI job changes are local and have not run on GitHub.",
+    "Accepted ordinary verification used four independent feature processes and Linux-volume reports; the default monolithic Windows bind-mount path remains unqualified.",
+    "The final clock retry retained both Celery queues using solo workers to reduce resource pressure; application files and dependency versions were unchanged."
+  ],
+  "raw_artifacts": "env/edit-resume/2026-11-30/",
+  "distribution_check": {
+    "status": "passed",
+    "application_resources_byte_identical": true,
+    "application_resource_count": 15,
+    "installed_non_application_roots": [
+      "docassemble_foreclosuresalepostponement-1.0.1.dist-info"
+    ],
+    "evidence": "env/edit-resume/2026-11-30/package-check.txt"
+  },
+  "visual_review": {
+    "pages": 4,
+    "evidence": "env/edit-resume/2026-11-30/rendered-review/visual-review.txt",
+    "scope": "Representative synthetic two-owner affidavit and updated instructions; no legal/office/accessibility acceptance implied"
+  }
+}
