@@ -1,6 +1,6 @@
 # Foreclosure sale postponement: completion plan
 
-Updated December 2, 2026, after PR #10 merged with passing GitHub checks.
+Updated December 2, 2026, after PR #11 merged with passing GitHub checks.
 
 Done means an approved interview, affidavit, and instructions that agree with each other, make the user's decisions clear, and support the agreed postponement workflow, followed by written client acceptance. The three completion steps below define the remaining work. Docker improvements and extra review scripts are in a separate follow-up backlog.
 
@@ -10,7 +10,7 @@ Done means an approved interview, affidavit, and instructions that agree with ea
 
 - [x] Replace the obsolete output with a labeled adaptation of the 2026 statutory affidavit and separate printable instructions; preserve manual signatures and notarization fields.
 - [x] Provide the current eligibility/help routes, explicit five-week redemption election, review/edit controls, branding, and matching help links.
-- [x] Publish the three [counsel review requests](docs/counsel-review/README.md) in PR #8. The December 1 call raised how to establish the original redemption period; counsel's follow-up answer remains pending.
+- [x] Prepare the three counsel review requests. Personal review requests and call checklists are now kept locally under ignored `env/`; the substantive decisions remain in this plan. The December 1 call raised how to establish the original redemption period; counsel's follow-up answer remains pending.
 - [x] Complete the technical edit/resume, deadline-recovery, document-regeneration, and browser/session-isolation work in [PR #10](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/10), merged with all four GitHub checks passing. See [TEST_RESULTS.md](TEST_RESULTS.md) and [TEST_SCENARIOS.md](TEST_SCENARIOS.md) for coverage and limits.
 
 ## 1. Obtain and record counsel's decisions
@@ -18,8 +18,8 @@ Done means an approved interview, affidavit, and instructions that agree with ea
 **Next owner: Minnesota counsel, with the client confirming supported scope.** Follow up on the existing requests and review the actual interview and forms together; a new round of review scripts is not required.
 
 - [ ] **Original redemption period and tradeoff:** Decide which documents and facts establish the original period, whether the sale notice is sufficient, and how to handle missing, conflicting, shortened, or exceptional periods. Approve how the interview explains the five- or eleven-month postponement, the five-week redemption consequence, and what redemption requires. The interview currently explains the relationship without establishing the category.
-- [ ] **Deadline and delivery:** Approve counting rules, weekends/holidays, the distinction between a planning date and a legal cutoff, and what completes recording, sheriff filing, and attorney delivery. Resolve the existing categorical no-extension wording and treatment of changed sale dates. Approve how the postponed sale date is determined and confirmed. Use the [deadline/delivery request](docs/counsel-review/deadline-and-delivery.md) for the outstanding examples and authorities.
-- [ ] **Eligibility, signers, and execution:** Approve the distinction between an owner, a mortgage signer, and a representative; the publication and prior-postponement gates; the facts required for each signer; and the signature, oath/affirmation, certificate, venue, and separate-appearance arrangements. Use the [eligibility/redemption](docs/counsel-review/eligibility-and-redemption.md) and [signatures/notarization](docs/counsel-review/signatures-and-notarization.md) requests.
+- [ ] **Deadline and delivery:** Approve counting rules, weekends/holidays, the distinction between a planning date and a legal cutoff, and what completes recording, sheriff filing, and attorney delivery. Resolve the existing categorical no-extension wording and treatment of changed sale dates. Approve how the postponed sale date is determined and confirmed. Personal review examples and questions remain in ignored `env/`.
+- [ ] **Eligibility, signers, and execution:** Approve the distinction between an owner, a mortgage signer, and a representative; the publication and prior-postponement gates; the facts required for each signer; and the signature, oath/affirmation, certificate, venue, and separate-appearance arrangements. Personal eligibility/redemption and signatures/notarization review requests remain in ignored `env/`.
 - [ ] **Full affidavit and packet:** Approve the complete affidavit wording, combined 2026 amendments and proceeding-date applicability, required notice/legal-description attachments, and supported execution arrangements. Review an actual generated packet. The template is an adaptation, not a claim that Commerce issued a new numbered form.
 - [ ] **Supported scope and useful help:** Confirm which users, property/proceeding types, languages, and exceptional situations the finished product supports. Record approved handling of older proceedings, estates/heirs/representatives, and uncertain answers. An approved scope limit with useful referrals can close this decision; expansion is not automatically required.
 - [ ] Record each answer, reviewing attorney/date, authority, approved wording, and example outcome. Record an explicit no-change decision where appropriate. Unanswered questions remain open; do not treat the December 1 call as blanket approval.
@@ -66,4 +66,4 @@ These items are separate from the interview/form completion milestone. Bring any
 - [ ] **Docker testing convenience:** Automate Linux-volume report storage and interrupted-export recovery; improve Windows live-bind report reliability. Existing test results and raw evidence remain available; this does not reopen completed edit/resume or session-isolation work.
 - [ ] **Extra review materials:** Create reusable office questionnaires, facilitation scripts, expanded review packets, and broader usability/accessibility review scripts if useful for later rounds. The actual decisions and practical acceptance required above remain part of completion; producing more scripts is follow-up work.
 
-The local counsel drafts, call PDFs, and raw audit/testing evidence remain in ignored `env/` or their existing local locations. Keep this checklist focused on the three completion steps; retain detailed verification history in TEST_RESULTS.md.
+Personal counsel drafts, call checklists, call PDFs, previews, and raw audit/testing evidence belong in ignored `env/`. Keep this checklist focused on the three completion steps; retain project verification history and sanitized evidence in TEST_RESULTS.md and `validation/`.
