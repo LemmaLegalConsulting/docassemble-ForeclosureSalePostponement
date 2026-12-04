@@ -29,7 +29,7 @@ Compared the interview with both actual DOCX templates and checked the official 
 | The introduction's full-amount-owed phrase could be mistaken for a payment calculation | Use a limited-period explanation referring to the amount required to redeem, with counseling/legal help | Counsel approval of the definition and required payment explanation; no redemption-amount calculation is provided |
 | Notice recording, current sale, desired postponement, and signing/property county could be confused | Add a labeled recording-stamp example, date-entry help, an explanation that editing an answer does not reschedule the sale, and property-county help | Proceeding-date applicability and confirmation of the actual postponed sale date |
 
-Cutoff arithmetic, calendar rules, eligibility gates, required answer types, and the five-week election are retained. The no-extension and last-day-was assertions below remain unresolved; matching wording across documents does not validate those legal conclusions. Current local excerpts and the remaining decisions are in the [counsel requests](docs/counsel-review/README.md).
+Cutoff arithmetic, calendar rules, eligibility gates, required answer types, and the five-week election are retained. The no-extension and last-day-was assertions below remain unresolved; matching wording across documents does not validate those legal conclusions. Remaining decisions are recorded below and in [IMPROVEMENTS.md](IMPROVEMENTS.md). Personal counsel review requests and call materials are kept locally under ignored `env/`.
 
 ## Decisions still requiring substantive review
 
