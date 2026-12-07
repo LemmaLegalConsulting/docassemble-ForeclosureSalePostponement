@@ -29,7 +29,7 @@ python -c 'import os, pathlib, zipfile; p = pathlib.Path(os.environ["NLTK_DATA"]
 
 CI uses Ubuntu 24.04 and installs the native library and language data explicitly. On Windows, pyzbar's bundled DLLs require the matching Visual C++ 2013 runtime; see [Microsoft's runtime downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/). The November 13 local run used DLLs extracted from Microsoft's signed bundle into ignored `env/technical-fixes/`, with a process-local DLL search path; it did not install a system runtime or mock Docassemble.
 
-The interview requires the LemmaLegalConsulting branding fork. Both package metadata declarations pin revision `f6b5c1a750ee4618a1182682fd42cb98e85b3670` (version 0.0.2), which supplies `theme.yml` and its assets.
+The interview requires the LemmaLegalConsulting branding fork. Both package metadata declarations pin revision `28accdd6a491edef748a404f5c3275d973028641` (version 0.0.2), which supplies `theme.yml`, its assets, and shared checkbox/radio spacing compatible with the tested DA 1.10.7 and 1.10.18 runtimes. No interview-level layout stylesheet is required.
 
 ## Run the interview locally
 

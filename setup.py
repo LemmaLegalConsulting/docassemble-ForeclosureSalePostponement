@@ -56,7 +56,7 @@ setup(name='docassemble.ForeclosureSalePostponement',
       install_requires=[
           'docassemble.ALToolbox',
           'docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main',
-          'docassemble.LawHelpMNBranding @ git+https://github.com/LemmaLegalConsulting/docassemble-LawHelpMNBranding.git@f6b5c1a750ee4618a1182682fd42cb98e85b3670',
+          'docassemble.LawHelpMNBranding @ git+https://github.com/LemmaLegalConsulting/docassemble-LawHelpMNBranding.git@28accdd6a491edef748a404f5c3275d973028641',
       ],
       zip_safe=False,
       package_data=find_package_data(where='docassemble/ForeclosureSalePostponement/', package='docassemble.ForeclosureSalePostponement'),
