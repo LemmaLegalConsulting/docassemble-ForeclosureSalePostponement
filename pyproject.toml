@@ -20,7 +20,7 @@ authors = [
 dependencies = [
     "docassemble.ALToolbox",
     "docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main",
-    "docassemble.LawHelpMNBranding @ git+https://github.com/LemmaLegalConsulting/docassemble-LawHelpMNBranding.git@f6b5c1a750ee4618a1182682fd42cb98e85b3670",
+    "docassemble.LawHelpMNBranding @ git+https://github.com/LemmaLegalConsulting/docassemble-LawHelpMNBranding.git@28accdd6a491edef748a404f5c3275d973028641",
 ]
 
 [project.urls]
