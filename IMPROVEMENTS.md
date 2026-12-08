@@ -1,10 +1,22 @@
 # Foreclosure sale postponement: completion plan
 
-Updated December 2, 2026, after PR #11 merged with passing GitHub checks.
+Updated December 7, 2026, after PR #13 merged with all four GitHub checks passing.
 
 Done means an approved interview, affidavit, and instructions that agree with each other, make the user's decisions clear, and support the agreed postponement workflow, followed by written client acceptance. The three completion steps below define the remaining work. Docker improvements and extra review scripts are in a separate follow-up backlog.
 
 `[x]` means the stated work is supported by evidence; `[ ]` means a decision, change, or acceptance is still needed. Preparing a review request or passing software tests does not establish legal approval.
+
+## Current focus and owners
+
+The current interview is ready for client review. Final release still requires the outstanding decisions, any resulting corrections, and written acceptance.
+
+| Work | Owner | Status / next action |
+| --- | --- | --- |
+| Playground and downloaded-packet review | Developer and client | **Ready now.** Review latest main, correct/edit answers, resume, and inspect the affidavit and instructions together. Report confusing wording or layout; personal review notes stay in ignored `env/`. |
+| Original redemption period and other legal rules | Minnesota counsel, with client scope decisions | **Waiting on counsel.** The December 1 original-period follow-up remains unanswered in the available record. Step 1 lists the required decisions. |
+| Apply approved legal decisions | Development | **Waiting on recorded answers.** Existing wording alignment is complete; confirmed technical/usability defects can still be fixed now. |
+| Practical filing procedures | Client/developer with recording offices and sheriff | **Needs office confirmation.** Confirm methods, fees, turnaround, and acceptance separately from legal approval. |
+| Final acceptance and publication | Client and counsel, supported by development | **Pending.** Complete the representative-case review and resolve blocking findings before written acceptance/publication approval. |
 
 ## Completed foundation
 
@@ -12,12 +24,14 @@ Done means an approved interview, affidavit, and instructions that agree with ea
 - [x] Provide the current eligibility/help routes, explicit five-week redemption election, review/edit controls, branding, and matching help links.
 - [x] Prepare the three counsel review requests. Personal review requests and call checklists are now kept locally under ignored `env/`; the substantive decisions remain in this plan. The December 1 call raised how to establish the original redemption period; counsel's follow-up answer remains pending.
 - [x] Complete the technical edit/resume, deadline-recovery, document-regeneration, and browser/session-isolation work in [PR #10](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/10), merged with all four GitHub checks passing. See [TEST_RESULTS.md](TEST_RESULTS.md) and [TEST_SCENARIOS.md](TEST_SCENARIOS.md) for coverage and limits.
+- [x] Complete interview/instruction wording alignment and examples in [PR #11](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/11). Editorial consistency is complete; counsel approval of the legal explanations remains open below.
+- [x] Fix DA 1.10.18 checkbox/radio icon overlap in the shared LawHelpMN theme via [theme PR #2](https://github.com/LemmaLegalConsulting/docassemble-LawHelpMNBranding/pull/2), then adopt merged revision `28accdd6a491edef748a404f5c3275d973028641` in [PR #13](https://github.com/LemmaLegalConsulting/docassemble-ForeclosureSalePostponement/pull/13), merged with all four GitHub checks passing. The temporary interview-level workaround is removed. Local full theme qualification passed 34 ordinary scenarios, two midnight/resume scenarios, and nine unit tests on each of DA 1.10.7 / AssemblyLine 4.9.0 and DA 1.10.18 / AssemblyLine 4.10.0. Targeted adoption and actual shared-theme layout/keyboard checks also passed on both. Raw evidence stays in ignored `env/`; the older runtime's dependency warnings remain separate from this completed layout fix.
 
 ## 1. Obtain and record counsel's decisions
 
-**Next owner: Minnesota counsel, with the client confirming supported scope.** Follow up on the existing requests and review the actual interview and forms together; a new round of review scripts is not required.
+**Waiting on: Minnesota counsel, with the client confirming supported scope.** Follow up on the existing requests and review the actual interview and forms together; a new round of review scripts is not required. No substantive approval is recorded for the decisions below.
 
-- [ ] **Original redemption period and tradeoff:** Decide which documents and facts establish the original period, whether the sale notice is sufficient, and how to handle missing, conflicting, shortened, or exceptional periods. Approve how the interview explains the five- or eleven-month postponement, the five-week redemption consequence, and what redemption requires. The interview currently explains the relationship without establishing the category.
+- [ ] **Original redemption period and tradeoff — main call follow-up:** Decide which documents and facts establish the original period, whether the sale notice is sufficient, and how to handle missing, conflicting, shortened, or exceptional periods. Approve how the interview explains the five- or eleven-month postponement, the five-week redemption consequence, and what redemption requires. The interview currently explains the relationship without establishing the category; counsel's follow-up answer remains pending.
 - [ ] **Deadline and delivery:** Approve counting rules, weekends/holidays, the distinction between a planning date and a legal cutoff, and what completes recording, sheriff filing, and attorney delivery. Resolve the existing categorical no-extension wording and treatment of changed sale dates. Approve how the postponed sale date is determined and confirmed. Personal review examples and questions remain in ignored `env/`.
 - [ ] **Eligibility, signers, and execution:** Approve the distinction between an owner, a mortgage signer, and a representative; the publication and prior-postponement gates; the facts required for each signer; and the signature, oath/affirmation, certificate, venue, and separate-appearance arrangements. Personal eligibility/redemption and signatures/notarization review requests remain in ignored `env/`.
 - [ ] **Full affidavit and packet:** Approve the complete affidavit wording, combined 2026 amendments and proceeding-date applicability, required notice/legal-description attachments, and supported execution arrangements. Review an actual generated packet. The template is an adaptation, not a claim that Commerce issued a new numbered form.
@@ -26,9 +40,9 @@ Done means an approved interview, affidavit, and instructions that agree with ea
 
 ## 2. Apply the decisions and align the interview with the forms
 
-**Next owner: Development.** We can compare wording and draft clearer explanations now; implement unresolved legal rules only after the decisions in step 1 are recorded.
+**Next owner: Development, after counsel's answers.** The comparison and editorial alignment are complete. Fix confirmed technical/usability defects found in client review now; implement unresolved legal rules only after the decisions in step 1 are recorded.
 
-- [x] Compare the decision screens with the actual affidavit and printable instructions and apply clear editorial corrections. The December 2 local draft aligns the filing steps, original-period explanation, signer help, and date-entry guidance. See [FORM_SOURCES.md](FORM_SOURCES.md) for the comparison and unresolved legal questions. Final approval of the legal wording below remains pending.
+- [x] Compare the decision screens with the actual affidavit and printable instructions and apply clear editorial corrections. The December 2 changes, merged in PR #11, align the filing steps, original-period explanation, signer help, and date-entry guidance. See [FORM_SOURCES.md](FORM_SOURCES.md) for the comparison and unresolved legal questions. Final approval of the legal wording below remains pending.
 
 | Decision or fact | Compare side by side | What completion must establish |
 | --- | --- | --- |
@@ -48,13 +62,19 @@ Implementation references: [interview screens and download instructions](docasse
 
 ## 3. Accept one complete, representative case and hand off
 
-**Next owners: Client and counsel, supported by development and the relevant offices.** Review the actual interview and completed packet; acceptance does not depend on producing extra standalone review scripts.
+**Next owners: Client and counsel, supported by development and the relevant offices.** Client review can start now. Final acceptance waits for the recorded legal decisions and resolution of blocking findings; acceptance does not depend on producing extra standalone review scripts.
 
-- [ ] Walk through one representative case in the approved supported route, using authorized redacted proceeding documents where available. Record any missing evidence. Inspect the rendered affidavit, required attachments, and instructions together.
+### Client review — ready now
+
+- [ ] Complete the developer's DA playground walkthrough using latest main with the shared-theme update. Check the terms checkbox and property Yes/No controls, completion, answer edits, saved-session resume, and fresh downloads. Record actual review results; automated passes do not check off this walkthrough.
+- [ ] Walk through one representative case with the client within the currently proposed scope, using authorized redacted proceeding documents where available. Record missing evidence and questions for counsel. Inspect the rendered affidavit, required attachments, and instructions together; revisit any affected parts after counsel's decisions are implemented.
 - [ ] Confirm that the user can understand the postponement/redemption choice, answer the required facts truthfully, identify who signs and how, correct mistakes or seek help, and explain the steps after downloading. Check usability/accessibility for the agreed users, including relevant mobile, keyboard, screen-reader, and PDF reading-order needs; fix findings that prevent completion.
+
+### Before final acceptance — decisions and confirmations still needed
+
 - [ ] Confirm practical acceptance and procedures with the relevant recording office and sheriff: appropriate recorder/registrar routing, multicounty handling where supported, packet layout, fees, recorded-copy turnaround, delivery methods/recipients, receipts, and confirmation of the postponed sale date. Record office practice separately from counsel's legal decisions.
 - [ ] Correct blocking findings and verify the affected screens, rendered documents, and approved example outcomes. Record the final form version, supported scope, and any limitations.
-- [ ] Confirm the agreed delivery environment works and record a supported-runtime disposition for the four existing certifi/Pillow dependency-metadata conflicts, or correct a blocking compatibility failure. Passing application tests alone does not resolve those conflicts; preserve the certificate-security requirement.
+- [ ] Confirm the agreed hosting/delivery environment works. Local DA 1.10.18 testing reports no broken dependency requirements; if the older tested stack remains supported, record a disposition for its four existing certifi/Pillow dependency-metadata conflicts or correct a blocking compatibility failure. Passing application tests alone does not resolve those conflicts; preserve the certificate-security requirement.
 - [ ] Obtain written client acceptance of the final interview, affidavit, attachments, and instructions for the agreed use and handoff. Obtain publication authorization before changing testing/unlisted status.
 
 **Completion rule:** Close each step only when its decisions, implemented wording (or approved no-change disposition), and acceptance evidence are recorded. Required legal answers, office confirmation, usable access, and corrections needed to complete the workflow stay in these completion steps.
