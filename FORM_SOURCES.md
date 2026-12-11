@@ -33,6 +33,8 @@ Cutoff arithmetic, calendar rules, eligibility gates, required answer types, and
 
 ## Decisions still requiring substantive review
 
+**Status update — December 11, 2026:** The developer relayed client direction to use the relevant notice for dates and treat existing wording as approved unless otherwise specified. Existing wording is therefore client-approved for the team review candidate; another blanket wording approval is not a prerequisite to that handoff. The specific method for establishing the original six-/twelve-month category remains for client-team/SME disposition. The questions below preserve the earlier source-review history; client wording approval is not a record that every legal interpretation has been independently resolved. See [IMPROVEMENTS.md](IMPROVEMENTS.md) for current completion status. Detailed personal communications remain in ignored `env/`.
+
 Chapter 51 applies according to the recording date of the notice of pendency or lis pendens (effective the day after enactment), not merely the sale date. Counsel must approve older-proceeding treatment and the application of the combined amendments to exceptional cases.
 
 The technical repairs on November 13, 2026 do not resolve these release questions:
